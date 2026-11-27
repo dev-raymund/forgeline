@@ -78,9 +78,9 @@ export default async function AboutPage() {
 
         <AboutSection id="about-status" title="Where we are now">
           <p className="text-base text-muted">
-            {site.name} is preparing for launch. The products currently on the
-            site are demo content while sourcing and pricing are finalized, and
-            ordering is not yet available.
+            {site.name} is preparing for launch. The products on the site are
+            our first range, shown at preview prices that may change before
+            launch, and ordering is not yet available.
           </p>
           <ButtonLink href="/shop" variant="secondary" className="mt-8">
             Preview the shop

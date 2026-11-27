@@ -19,9 +19,9 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       </a>
       <p className="flex items-center justify-center gap-2 bg-inverse px-gutter py-2 text-center text-[0.8125rem] font-medium text-on-inverse-muted">
         <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />
-        <span className="sm:hidden">Preview store · Demo content</span>
+        <span className="sm:hidden">Preview store · Not open for orders</span>
         <span className="hidden sm:inline">
-          Preview store · Products shown are demo content
+          Preview store · Preview prices, not open for orders yet
         </span>
       </p>
       <Header />
