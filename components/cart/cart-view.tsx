@@ -5,6 +5,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { ProductMedia } from "@/components/product/product-media";
 import { ProductPrice } from "@/components/product/product-price";
 import { ButtonLink } from "@/components/ui/button";
+import { PayPalCheckout } from "./paypal-checkout";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   MAX_LINE_QUANTITY,
@@ -22,8 +23,11 @@ const stepperButton =
 
 export function CartView({
   catalog,
+  paypalClientId,
 }: {
   catalog: readonly CartCatalogEntry[];
+  /** Set only when checkout is enabled on this deployment. */
+  paypalClientId?: string;
 }) {
   const hydrated = useHydrated();
   const lines = useCartLines();
@@ -193,10 +197,14 @@ export function CartView({
                 </dd>
               </div>
             </dl>
-            <p className="mt-6 rounded-md bg-surface p-4 text-xs leading-relaxed text-muted">
-              Checkout is not available during the preview. Your cart is saved
-              in this browser only.
-            </p>
+            {paypalClientId && subtotal ? (
+              <PayPalCheckout clientId={paypalClientId} lines={lines} />
+            ) : (
+              <p className="mt-6 rounded-md bg-surface p-4 text-xs leading-relaxed text-muted">
+                Checkout is not available during the preview. Your cart is saved
+                in this browser only.
+              </p>
+            )}
           </div>
         </aside>
       </div>

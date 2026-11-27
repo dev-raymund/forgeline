@@ -14,7 +14,9 @@ export interface CartLine {
 }
 
 const STORAGE_KEY = "forgeline:cart:v1";
-export const MAX_LINE_QUANTITY = 10;
+import { MAX_LINE_QUANTITY } from "./cart-limits";
+
+export { MAX_LINE_QUANTITY };
 
 const EMPTY: readonly CartLine[] = Object.freeze([]);
 const listeners = new Set<() => void>();
@@ -151,4 +153,9 @@ export function useHydrated(): boolean {
     () => true,
     () => false,
   );
+}
+
+/** Empties the cart, for example after a completed payment. */
+export function clearCart(): void {
+  commit(EMPTY);
 }

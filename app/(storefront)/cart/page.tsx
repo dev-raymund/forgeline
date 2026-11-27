@@ -2,6 +2,7 @@ import { CartView } from "@/components/cart/cart-view";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { getCartCatalog } from "@/lib/catalog";
+import { isCheckoutEnabled } from "@/lib/checkout";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -17,7 +18,12 @@ export default async function CartPage() {
   return (
     <Container className="pb-section">
       <PageHeader eyebrow="Cart" title="Your cart" />
-      <CartView catalog={catalog} />
+      <CartView
+        catalog={catalog}
+        paypalClientId={
+          isCheckoutEnabled() ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID : undefined
+        }
+      />
     </Container>
   );
 }
