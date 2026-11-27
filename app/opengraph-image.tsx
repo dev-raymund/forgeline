@@ -12,15 +12,20 @@ export const alt = socialImage.alt;
 export const size = { width: socialImage.width, height: socialImage.height };
 export const contentType = "image/png";
 
+// Read lazily inside the handler: the image is prerendered at build time, and
+// a module-level file read would run (and fail) on runtimes without a file
+// system, such as Cloudflare Workers.
 const fontDir = join(process.cwd(), "assets/fonts");
-const [geistRegular, geistBold] = await Promise.all([
-  readFile(join(fontDir, "Geist-Regular.ttf")),
-  readFile(join(fontDir, "Geist-Bold.ttf")),
-]);
+const loadFonts = () =>
+  Promise.all([
+    readFile(join(fontDir, "Geist-Regular.ttf")),
+    readFile(join(fontDir, "Geist-Bold.ttf")),
+  ]);
 
 const collections = ["Gear", "Home", "Tech", "Active", "Tools"];
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const [geistRegular, geistBold] = await loadFonts();
   return new ImageResponse(
     (
       <div
