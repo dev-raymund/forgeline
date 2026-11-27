@@ -6,7 +6,7 @@ export async function POST(request: Request) {
   }
   try {
     const body = (await request.json()) as { lines?: unknown };
-    const orderId = await createOrder(body.lines);
+    const orderId = await createOrder(body.lines, new URL(request.url).origin);
     return Response.json({ orderId });
   } catch (error) {
     const status = error instanceof CheckoutError ? error.status : 500;

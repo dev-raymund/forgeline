@@ -33,6 +33,22 @@ export function CartView({
   const lines = useCartLines();
   const regionRef = useRef<HTMLDivElement>(null);
   const [announcement, setAnnouncement] = useState("");
+  const [paidOrderId, setPaidOrderId] = useState<string | null>(null);
+
+  if (paidOrderId) {
+    return (
+      <div role="status" className="py-16 text-center md:py-24">
+        <p className="text-lg font-medium">Thank you. Your payment is complete.</p>
+        <p className="mx-auto mt-2 max-w-prose text-sm text-muted">
+          Your order reference is <span className="font-mono">{paidOrderId}</span>. PayPal has
+          emailed you a receipt, and we&apos;ll email you when your order ships.
+        </p>
+        <ButtonLink href="/shop" className="mt-8">
+          Continue shopping
+        </ButtonLink>
+      </div>
+    );
+  }
 
   if (!hydrated) {
     return (
@@ -198,7 +214,7 @@ export function CartView({
               </div>
             </dl>
             {paypalClientId && subtotal ? (
-              <PayPalCheckout clientId={paypalClientId} lines={lines} />
+              <PayPalCheckout clientId={paypalClientId} lines={lines} onPaid={setPaidOrderId} />
             ) : (
               <p className="mt-6 rounded-md bg-surface p-4 text-xs leading-relaxed text-muted">
                 Checkout is not available during the preview. Your cart is saved

@@ -110,7 +110,12 @@ export async function priceLines(input: unknown) {
   return { lines, totalCents };
 }
 
-export async function createOrder(input: unknown): Promise<string> {
+/**
+ * @param origin The site origin (for example https://forgeline.live), used for
+ * PayPal's return and cancel pages when it uses a full-page redirect instead of
+ * a popup.
+ */
+export async function createOrder(input: unknown, origin: string): Promise<string> {
   const { lines, totalCents } = await priceLines(input);
   const order = await paypal<{ id: string }>("/v2/checkout/orders", {
     method: "POST",
@@ -139,6 +144,8 @@ export async function createOrder(input: unknown): Promise<string> {
             brand_name: "FORGELINE",
             shipping_preference: "GET_FROM_FILE",
             user_action: "PAY_NOW",
+            return_url: `${origin}/cart?paypal=return`,
+            cancel_url: `${origin}/cart?paypal=cancel`,
           },
         },
       },
