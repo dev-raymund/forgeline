@@ -1,0 +1,109 @@
+import Link from "next/link";
+import { PolicyPage } from "@/components/policy/policy-page";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Privacy",
+  description: "What personal information FORGELINE collects, why, and who it's shared with.",
+  path: "/privacy",
+});
+
+export default function PrivacyPage() {
+  return (
+    <PolicyPage
+      eyebrow="Privacy"
+      title="Privacy policy"
+      description="What we collect, why we need it, and who we share it with."
+      updated="27 November 2026"
+      sections={[
+        {
+          id: "collect",
+          title: "What we collect",
+          body: (
+            <>
+              <p>When you place an order, PayPal passes us:</p>
+              <ul>
+                <li>your name and email address;</li>
+                <li>your shipping address;</li>
+                <li>what you bought and what you paid.</li>
+              </ul>
+              <p>
+                We never see or store your card or bank details. PayPal handles the payment itself.
+              </p>
+              <p>
+                If you contact us, we keep your message and email address so we can reply.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: "browsing",
+          title: "Browsing the site",
+          body: (
+            <p>
+              Your cart is saved in your own browser (local storage) so it&apos;s still there when you
+              come back. We don&apos;t use advertising cookies or analytics tracking. Our hosting
+              provider keeps standard technical logs, such as IP addresses, to run and protect the
+              site.
+            </p>
+          ),
+        },
+        {
+          id: "use",
+          title: "How we use it",
+          body: (
+            <p>
+              Only to process and deliver your order, send you order and shipping updates, handle
+              refunds and support requests, and meet our legal and accounting obligations. We
+              don&apos;t sell your information or use it for advertising.
+            </p>
+          ),
+        },
+        {
+          id: "share",
+          title: "Who we share it with",
+          body: (
+            <ul>
+              <li>
+                <strong>PayPal</strong>, to take your payment, under PayPal&apos;s own privacy
+                policy.
+              </li>
+              <li>
+                <strong>Our fulfilment partners</strong>, which pack and ship your order from their
+                warehouses in China: your name, shipping address and what you ordered.
+              </li>
+              <li>
+                <strong>Shipping carriers</strong>, which receive your name and address to deliver
+                the parcel.
+              </li>
+              <li>
+                <strong>Our hosting provider</strong>, which runs this website.
+              </li>
+            </ul>
+          ),
+        },
+        {
+          id: "keep",
+          title: "How long we keep it",
+          body: (
+            <p>
+              We keep order records for as long as we need them for the order, any refund or
+              dispute, and our tax and accounting records, then delete them.
+            </p>
+          ),
+        },
+        {
+          id: "rights",
+          title: "Your choices",
+          body: (
+            <p>
+              You can ask to see, correct or delete the personal information we hold about you
+              through our <Link href="/contact">contact page</Link>. We&apos;ll reply within 30 days.
+              We may need to keep some order records where the law requires it.
+            </p>
+          ),
+        },
+      ]}
+    />
+  );
+}

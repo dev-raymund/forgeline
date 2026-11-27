@@ -5,8 +5,8 @@ export async function POST(request: Request) {
     return Response.json({ error: "Checkout is not available yet." }, { status: 503 });
   }
   try {
-    const body = (await request.json()) as { lines?: unknown };
-    const orderId = await createOrder(body.lines, new URL(request.url).origin);
+    const body = (await request.json()) as { lines?: unknown; market?: unknown };
+    const orderId = await createOrder(body.lines, body.market, new URL(request.url).origin);
     return Response.json({ orderId });
   } catch (error) {
     const status = error instanceof CheckoutError ? error.status : 500;

@@ -11,9 +11,8 @@
  */
 import { getProducts } from "./catalog";
 import { MAX_LINE_QUANTITY } from "./cart-limits";
+import { isMarket, type Market } from "./markets";
 
-/** Countries we ship to with the prices currently shown. */
-export const SHIPPING_COUNTRIES = ["US"] as const;
 
 const PAYPAL_BASE = {
   sandbox: "https://api-m.sandbox.paypal.com",
@@ -86,7 +85,7 @@ function toValue(cents: number): string {
 }
 
 /** Validates the lines and prices them from the catalog. */
-export async function priceLines(input: unknown) {
+export async function priceLines(input: unknown, market: Market) {
   if (!Array.isArray(input) || input.length === 0 || input.length > 50) {
     throw new CheckoutError("Your cart is empty or too large.", 400);
   }
@@ -95,16 +94,18 @@ export async function priceLines(input: unknown) {
     const line = raw as Partial<CheckoutLineInput>;
     const product = typeof line.productId === "string" ? products.get(line.productId) : undefined;
     const quantity = line.quantity;
+    const price = product?.marketPrices?.[market] ?? product?.price;
     if (
-      !product?.price ||
-      product.price.currency !== "USD" ||
+      !product ||
+      !price ||
+      price.currency !== "USD" ||
       !Number.isSafeInteger(quantity) ||
       (quantity as number) < 1 ||
       (quantity as number) > MAX_LINE_QUANTITY
     ) {
       throw new CheckoutError("An item in your cart is no longer available.", 400);
     }
-    return { product, quantity: quantity as number, unitCents: product.price.amount };
+    return { product, quantity: quantity as number, unitCents: price.amount };
   });
   const totalCents = lines.reduce((sum, l) => sum + l.unitCents * l.quantity, 0);
   return { lines, totalCents };
@@ -115,8 +116,14 @@ export async function priceLines(input: unknown) {
  * PayPal's return and cancel pages when it uses a full-page redirect instead of
  * a popup.
  */
-export async function createOrder(input: unknown, origin: string): Promise<string> {
-  const { lines, totalCents } = await priceLines(input);
+export async function createOrder(
+  input: unknown,
+  marketInput: unknown,
+  origin: string,
+): Promise<string> {
+  if (!isMarket(marketInput)) throw new CheckoutError("Choose where to ship your order.", 400);
+  const market = marketInput;
+  const { lines, totalCents } = await priceLines(input, market);
   const order = await paypal<{ id: string }>("/v2/checkout/orders", {
     method: "POST",
     body: JSON.stringify({
@@ -124,6 +131,8 @@ export async function createOrder(input: unknown, origin: string): Promise<strin
       purchase_units: [
         {
           description: "FORGELINE order",
+          // The market whose prices were charged; capture checks the address matches.
+          custom_id: market,
           amount: {
             currency_code: "USD",
             value: toValue(totalCents),
@@ -157,7 +166,10 @@ export async function createOrder(input: unknown, origin: string): Promise<strin
 interface PayPalOrder {
   id: string;
   status: string;
-  purchase_units?: { shipping?: { address?: { country_code?: string } } }[];
+  purchase_units?: {
+    custom_id?: string;
+    shipping?: { address?: { country_code?: string } };
+  }[];
 }
 
 /**
@@ -172,10 +184,15 @@ export async function captureOrder(orderId: unknown) {
   if (order.status !== "APPROVED") {
     throw new CheckoutError("The payment hasn't been approved yet. You have not been charged.", 409);
   }
-  const country = order.purchase_units?.[0]?.shipping?.address?.country_code;
-  if (!country || !(SHIPPING_COUNTRIES as readonly string[]).includes(country)) {
+  const unit = order.purchase_units?.[0];
+  const market = unit?.custom_id;
+  const country = unit?.shipping?.address?.country_code;
+  if (!isMarket(market) || country !== market) {
+    const names: Record<Market, string> = { US: "the United States", AU: "Australia" };
     throw new CheckoutError(
-      "Sorry, we can only ship to the United States for now. You have not been charged.",
+      isMarket(market)
+        ? `This order was priced for delivery to ${names[market]}, but the PayPal address is elsewhere. Choose the matching country in your cart and try again. You have not been charged.`
+        : "Sorry, we can't ship to that address. You have not been charged.",
       422,
     );
   }

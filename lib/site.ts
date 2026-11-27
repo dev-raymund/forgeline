@@ -27,4 +27,8 @@ export interface NavLink {
 export const companyLinks: readonly NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: "/shipping", label: "Shipping" },
+  { href: "/returns", label: "Returns" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
 ];

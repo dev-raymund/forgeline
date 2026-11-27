@@ -12,7 +12,8 @@
  * variant sold and to show no other brand's logo. Where a photo shows other
  * colours, the alt text and description say which one is sold.
  *
- * Prices are preview prices in USD and can change before launch. No supplier
+ * Prices are in USD and include shipping: `price` is the US price and
+ * `marketPrices.AU` the Australian one (decided 27 Nov 2026). They can change. No supplier
  * names, costs or margins belong in this file: the repository is public.
  *
  * Import this module only from `lib/catalog.ts`.
@@ -53,6 +54,7 @@ export const launchProducts: readonly Product[] = [
     name: "Travel Cable Organizer Bag",
     category: "gear",
     price: usd(12.99),
+    marketPrices: { AU: usd(16.99) },
     shortDescription: "A two-layer zip case for chargers, cables and small tech.",
     description: [
       "A zip case with two compartments to keep chargers, cables and other small accessories apart.",
@@ -72,6 +74,7 @@ export const launchProducts: readonly Product[] = [
     name: "Pop-Up Card Holder",
     category: "gear",
     price: usd(13.99),
+    marketPrices: { AU: usd(14.99) },
     shortDescription: "A slim metal card holder with a one-button pop-up mechanism.",
     description: [
       "A slim metal card holder. Press the button and your cards fan out so you can pick the one you need.",
@@ -85,6 +88,7 @@ export const launchProducts: readonly Product[] = [
     name: "Passport Holder",
     category: "gear",
     price: usd(15.99),
+    marketPrices: { AU: usd(21.99) },
     shortDescription: "A slim case for your passport, cards and travel papers.",
     description: [
       "A slim case with one passport slot, four card slots and a hidden compartment.",
@@ -104,6 +108,7 @@ export const launchProducts: readonly Product[] = [
     name: "Foldable Shoulder Bag",
     category: "gear",
     price: usd(14.99),
+    marketPrices: { AU: usd(15.99) },
     shortDescription: "A light nylon tote that folds away small when you don't need it.",
     description: [
       "A lightweight nylon bag with a hand grip and a shoulder strap. It folds down small enough to keep in another bag or a pocket.",
@@ -123,6 +128,7 @@ export const launchProducts: readonly Product[] = [
     name: "Heat-Change Ceramic Mug",
     category: "home",
     price: usd(24.99),
+    marketPrices: { AU: usd(26.99) },
     shortDescription: "A black ceramic mug that reveals a printed scene when filled with a hot drink.",
     description: [
       "A ceramic mug with a heat-sensitive black finish. Pour in a hot drink and a printed 'Walk with me' scene appears.",
@@ -141,6 +147,7 @@ export const launchProducts: readonly Product[] = [
     name: "Silicone Stretch Lids, Set of 3",
     category: "home",
     price: usd(16.99),
+    marketPrices: { AU: usd(17.99) },
     shortDescription: "Three petal-shaped silicone lids in three sizes for cups and bowls.",
     description: [
       "Three petal-shaped silicone lids in three sizes that stretch over cups, bowls and containers.",
@@ -159,6 +166,7 @@ export const launchProducts: readonly Product[] = [
     name: "Silicone Food Storage Bag",
     category: "home",
     price: usd(13.99),
+    marketPrices: { AU: usd(14.99) },
     shortDescription: "A reusable silicone bag that stands up on its own.",
     description: ["A reusable silicone food storage bag with a flat base, so it stands upright when filled."],
     specifications: [
@@ -176,6 +184,7 @@ export const launchProducts: readonly Product[] = [
     name: "Foldable Laptop Stand",
     category: "tech",
     price: usd(29.99),
+    marketPrices: { AU: usd(37.99) },
     shortDescription: "A folding iron laptop stand with non-slip pads.",
     description: [
       "A foldable iron stand that raises your laptop and folds flat when you're done.",
@@ -195,6 +204,7 @@ export const launchProducts: readonly Product[] = [
     name: "Braided USB-C Cable",
     category: "tech",
     price: usd(10.99),
+    marketPrices: { AU: usd(16.99) },
     shortDescription: "A nylon-braided USB-A to USB-C cable for charging and data.",
     description: ["A USB-A to USB-C cable with a braided nylon cover, for charging and data on USB-C phones."],
     specifications: [
@@ -210,6 +220,7 @@ export const launchProducts: readonly Product[] = [
     name: "Magnetic Cable Clips, Pack of 6",
     category: "tech",
     price: usd(13.99),
+    marketPrices: { AU: usd(14.99) },
     shortDescription: "Six small magnetic clips that keep cables in place.",
     description: [
       "A pack of six small magnetic clips (about 2.2 × 2.2 × 1.6 cm each) that hold charging and data cables within reach.",
@@ -228,6 +239,7 @@ export const launchProducts: readonly Product[] = [
     name: "Phone Ring Holder",
     category: "tech",
     price: usd(9.99),
+    marketPrices: { AU: usd(14.99) },
     shortDescription: "A metal finger ring for the back of your phone.",
     description: [
       "A metal ring holder for the back of your phone, for a steadier one-handed grip.",
@@ -247,6 +259,7 @@ export const launchProducts: readonly Product[] = [
     name: "Resistance Band, Light",
     category: "active",
     price: usd(12.99),
+    marketPrices: { AU: usd(12.99) },
     shortDescription: "One light TPE exercise band for strength and stretching.",
     description: [
       "One TPE exercise loop band for strength training and stretching. Colours mark resistance levels: this is the yellow band, the lightest.",
@@ -266,6 +279,7 @@ export const launchProducts: readonly Product[] = [
     name: "Insulated Bottle, 420 ml",
     category: "active",
     price: usd(28.99),
+    marketPrices: { AU: usd(30.99) },
     shortDescription: "A wide-mouth stainless steel vacuum bottle.",
     description: [
       "A 420 ml vacuum-insulated stainless steel bottle with a wide mouth. Sold in white; the photo shows other colours.",
@@ -283,6 +297,7 @@ export const launchProducts: readonly Product[] = [
     name: "Collapsible Water Bottle",
     category: "active",
     price: usd(16.99),
+    marketPrices: { AU: usd(17.99) },
     shortDescription: "A silicone bottle with a screw-on lid that folds flat when empty.",
     description: [
       "A water bottle made of silicone and PP, with a screw-on lid and a carry handle. It folds flat when empty.",
@@ -301,6 +316,7 @@ export const launchProducts: readonly Product[] = [
     name: "Quick-Dry Sports Towel",
     category: "active",
     price: usd(12.99),
+    marketPrices: { AU: usd(14.99) },
     shortDescription: "A soft microfibre towel for the gym and travel.",
     description: [
       "A microfibre sports towel for the gym, running and travel. Sold in blue; the photo shows another colour.",
@@ -318,6 +334,7 @@ export const launchProducts: readonly Product[] = [
     name: "Speed Jump Rope",
     category: "active",
     price: usd(15.99),
+    marketPrices: { AU: usd(16.99) },
     shortDescription: "A steel-wire speed rope with aluminium handles.",
     description: [
       "A speed jump rope with a steel wire cable, aluminium alloy handles and bearings in each handle.",
@@ -339,6 +356,7 @@ export const launchProducts: readonly Product[] = [
     name: "Screwdriver Set, 32-in-1",
     category: "tools",
     price: usd(17.99),
+    marketPrices: { AU: usd(24.99) },
     shortDescription: "A compact screwdriver set with interchangeable bits in a carry case.",
     description: [
       "A 32-piece screwdriver set in a carry case, for small repairs on electronics and around the home.",

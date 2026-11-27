@@ -122,6 +122,7 @@ export async function getCartCatalog(): Promise<readonly CartCatalogEntry[]> {
     collectionName: names.get(product.category) ?? "",
     image: product.images[0],
     price: product.price,
+    marketPrices: product.marketPrices,
     variants: (product.variants ?? []).map(({ id, name, price }) => ({
       id,
       name,

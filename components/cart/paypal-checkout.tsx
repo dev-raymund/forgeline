@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { clearCart, type CartLine } from "@/lib/cart";
+import type { Market } from "@/lib/markets";
 
 interface PayPalButtons {
   render(container: HTMLElement): Promise<void>;
@@ -70,10 +72,12 @@ type Status =
 export function PayPalCheckout({
   clientId,
   lines,
+  market,
   onPaid,
 }: {
   clientId: string;
   lines: readonly CartLine[];
+  market: Market;
   /** Called once the payment is captured; the parent shows the confirmation. */
   onPaid: (orderId: string) => void;
 }) {
@@ -83,11 +87,13 @@ export function PayPalCheckout({
   }, [onPaid]);
   const container = useRef<HTMLDivElement>(null);
   const linesRef = useRef(lines);
+  const marketRef = useRef(market);
   const [status, setStatus] = useState<Status>(() => initialStatus());
 
   useEffect(() => {
     linesRef.current = lines;
-  }, [lines]);
+    marketRef.current = market;
+  }, [lines, market]);
 
   // PayPal sometimes uses a full-page redirect instead of a popup and returns
   // here with ?paypal=return&token=<order id>&PayerID=...; finish (capture) the
@@ -129,6 +135,7 @@ export function PayPalCheckout({
             setStatus({ kind: "idle" });
             const { orderId } = await post<{ orderId: string }>("/api/checkout/create", {
               lines: linesRef.current.map((l) => ({ productId: l.productId, quantity: l.quantity })),
+              market: marketRef.current,
             });
             return orderId;
           },
@@ -176,8 +183,21 @@ export function PayPalCheckout({
   return (
     <div className="mt-6">
       <p className="mb-3 text-xs leading-relaxed text-muted">
-        Pay securely with PayPal or a card through PayPal. Prices include shipping to the United
-        States. We currently ship to the United States only.
+        Pay securely with PayPal or a card through PayPal. Prices include shipping to{" "}
+        {market === "AU" ? "Australia" : "the United States"}, and your PayPal delivery address
+        must be in that country. By paying you agree to our{" "}
+        <Link href="/terms" className="underline underline-offset-4">
+          terms
+        </Link>
+        ; see{" "}
+        <Link href="/shipping" className="underline underline-offset-4">
+          shipping
+        </Link>{" "}
+        and{" "}
+        <Link href="/returns" className="underline underline-offset-4">
+          returns
+        </Link>
+        .
       </p>
       <div ref={container} />
       {status.kind === "error" && (

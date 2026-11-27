@@ -15,6 +15,8 @@ import {
   useHydrated,
 } from "@/lib/cart";
 import { formatCount, formatMoney } from "@/lib/format";
+import { setMarket, useMarket } from "@/lib/market-store";
+import { MARKETS, isMarket } from "@/lib/markets";
 import { multiplyMoney, sumMoney } from "@/lib/money";
 import type { CartCatalogEntry, Money } from "@/lib/types";
 
@@ -31,6 +33,7 @@ export function CartView({
 }) {
   const hydrated = useHydrated();
   const lines = useCartLines();
+  const market = useMarket();
   const regionRef = useRef<HTMLDivElement>(null);
   const [announcement, setAnnouncement] = useState("");
   const [paidOrderId, setPaidOrderId] = useState<string | null>(null);
@@ -72,7 +75,8 @@ export function CartView({
     const product = byId.get(line.productId);
     if (!product) return [];
     const variant = product.variants.find((v) => v.id === line.variantId);
-    const unitPrice: Money | undefined = variant?.price ?? product.price;
+    const unitPrice: Money | undefined =
+      variant?.price ?? product.marketPrices?.[market] ?? product.price;
     return [{ line, product, variant, unitPrice }];
   });
 
@@ -213,8 +217,29 @@ export function CartView({
                 </dd>
               </div>
             </dl>
+            <label className="mt-4 flex items-center justify-between gap-4 text-sm">
+              <span className="text-muted">Ship to</span>
+              <select
+                value={market}
+                onChange={(event) => {
+                  if (isMarket(event.target.value)) setMarket(event.target.value);
+                }}
+                className="rounded-full border border-line-strong bg-background px-3 py-1.5 text-sm"
+              >
+                {MARKETS.map((option) => (
+                  <option key={option.code} value={option.code}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
             {paypalClientId && subtotal ? (
-              <PayPalCheckout clientId={paypalClientId} lines={lines} onPaid={setPaidOrderId} />
+              <PayPalCheckout
+                clientId={paypalClientId}
+                lines={lines}
+                market={market}
+                onPaid={setPaidOrderId}
+              />
             ) : (
               <p className="mt-6 rounded-md bg-surface p-4 text-xs leading-relaxed text-muted">
                 Checkout is not available during the preview. Your cart is saved
