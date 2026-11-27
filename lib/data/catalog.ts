@@ -2,30 +2,44 @@
  * LAUNCH CATALOG: the first product range (decided 27 Nov 2026).
  *
  * Product facts come only from the supplier listings: what the item is, its
- * colour or variant, and its packed weight and size. Claims a listing makes
- * that haven't been verified (for example RFID blocking, "airtight", steel
- * grade or charging speed) are deliberately left out until samples or
- * supplier documents confirm them.
+ * material, colour or variant, sizes the listing states, and the packed
+ * weight and size. Claims a listing makes that haven't been verified (for
+ * example RFID blocking, "genuine leather", "airtight", "food-grade", steel
+ * grade, insulation hours or charging speed) are deliberately left out until
+ * samples or supplier documents confirm them.
  *
- * Prices are preview prices in USD. They come from the private margin model
- * and can change before launch. No supplier names, costs or margins belong in
- * this file: the repository is public.
+ * Photos are the suppliers' listing photos (27 Nov 2026), chosen to match the
+ * variant sold and to show no other brand's logo. Where a photo shows other
+ * colours, the alt text and description say which one is sold.
  *
- * There are no product photos yet, so every product renders the placeholder
- * tile. Import this module only from `lib/catalog.ts`.
+ * Prices are preview prices in USD and can change before launch. No supplier
+ * names, costs or margins belong in this file: the repository is public.
+ *
+ * Import this module only from `lib/catalog.ts`.
  */
 import { money } from "@/lib/money";
-import type { Product } from "@/lib/types";
+import type { Product, ProductImage } from "@/lib/types";
 
-type LaunchProductInput = Omit<Product, "images" | "status" | "isDemo">;
+type LaunchProductInput = Omit<Product, "images" | "status" | "isDemo"> & {
+  readonly photoAlt: string;
+};
 
-function launch(product: LaunchProductInput): Product {
-  return { images: [], status: "published", ...product, isDemo: false };
+function photo(slug: string, alt: string): ProductImage {
+  return { src: `/images/products/${slug}.jpg`, alt, width: 1000, height: 1000 };
+}
+
+function launch({ photoAlt, ...product }: LaunchProductInput): Product {
+  return {
+    ...product,
+    images: [photo(product.slug, photoAlt)],
+    status: "published",
+    isDemo: false,
+  };
 }
 
 const usd = (dollars: number) => money(Math.round(dollars * 100), "USD");
 
-/** Shared note: packed size is the supplier's shipping package, not the item. */
+/** Packed size is the supplier's shipping package, not the item itself. */
 const packed = (grams: number, mm: string) => [
   { label: "Packed weight", value: `${grams} g` },
   { label: "Packed size", value: `${mm} mm` },
@@ -39,11 +53,18 @@ export const launchProducts: readonly Product[] = [
     name: "Travel Cable Organizer Bag",
     category: "gear",
     price: usd(12.99),
-    shortDescription: "A zip bag for keeping chargers and cables together when you travel.",
+    shortDescription: "A two-layer zip case for chargers, cables and small tech.",
     description: [
-      "A compact organizer bag for cables, chargers and other small travel tech.",
+      "A zip case with two compartments to keep chargers, cables and other small accessories apart.",
+      "Made of Oxford cloth. Sold in navy; the photo also shows the other colours.",
     ],
-    specifications: [{ label: "Colour", value: "Navy" }, ...packed(120, "220 × 130 × 45")],
+    specifications: [
+      { label: "Material", value: "Oxford cloth" },
+      { label: "Colour", value: "Navy" },
+      ...packed(120, "220 × 130 × 45"),
+    ],
+    photoAlt:
+      "An open grey two-layer organizer case holding cables, with closed cases in grey, pink, navy and black below.",
   }),
   launch({
     id: "fl-gear-002",
@@ -51,11 +72,12 @@ export const launchProducts: readonly Product[] = [
     name: "Pop-Up Card Holder",
     category: "gear",
     price: usd(13.99),
-    shortDescription: "A slim metal card holder with a pop-up mechanism.",
+    shortDescription: "A slim metal card holder with a one-button pop-up mechanism.",
     description: [
-      "A slim metal card holder. A pop-up mechanism pushes your cards out so you can pick the one you need.",
+      "A slim metal card holder. Press the button and your cards fan out so you can pick the one you need.",
     ],
     specifications: [{ label: "Colour", value: "Black" }, ...packed(89, "117 × 82 × 33")],
+    photoAlt: "A black metal card holder with cards fanned out of the top.",
   }),
   launch({
     id: "fl-gear-003",
@@ -63,21 +85,35 @@ export const launchProducts: readonly Product[] = [
     name: "Passport Holder",
     category: "gear",
     price: usd(15.99),
-    shortDescription: "A case that keeps your passport and ID together.",
-    description: ["A case for your passport and ID cards."],
-    specifications: [{ label: "Colour", value: "Black" }, ...packed(74, "180 × 230 × 40")],
+    shortDescription: "A slim case for your passport, cards and travel papers.",
+    description: [
+      "A slim case with one passport slot, four card slots and a hidden compartment.",
+      "About 15 × 10 × 1 cm.",
+    ],
+    specifications: [
+      { label: "Colour", value: "Black" },
+      { label: "Slots", value: "1 passport, 4 cards, 1 hidden compartment" },
+      { label: "Size", value: "15 × 10 × 1 cm" },
+      ...packed(74, "180 × 230 × 40"),
+    ],
+    photoAlt: "A plain black passport case held in one hand.",
   }),
   launch({
     id: "fl-gear-004",
-    slug: "foldable-daypack",
-    name: "Foldable Daypack",
+    slug: "foldable-shoulder-bag",
+    name: "Foldable Shoulder Bag",
     category: "gear",
     price: usd(14.99),
-    shortDescription: "A lightweight shoulder backpack that folds away when you don't need it.",
+    shortDescription: "A light nylon tote that folds away small when you don't need it.",
     description: [
-      "A foldable backpack carried on the shoulders. It folds down small enough to pack inside other luggage.",
+      "A lightweight nylon bag with a hand grip and a shoulder strap. It folds down small enough to keep in another bag or a pocket.",
     ],
-    specifications: [{ label: "Colour", value: "Beige" }, ...packed(110, "80 × 60 × 50")],
+    specifications: [
+      { label: "Material", value: "Nylon" },
+      { label: "Colour", value: "Beige" },
+      ...packed(110, "80 × 60 × 50"),
+    ],
+    photoAlt: "A person carrying a beige nylon tote on the shoulder in a shopping arcade.",
   }),
 
   // Home
@@ -87,11 +123,17 @@ export const launchProducts: readonly Product[] = [
     name: "Heat-Change Ceramic Mug",
     category: "home",
     price: usd(24.99),
-    shortDescription: "A ceramic mug whose design changes colour with a hot drink.",
+    shortDescription: "A black ceramic mug that reveals a printed scene when filled with a hot drink.",
     description: [
-      "A ceramic mug with a thermochromic finish: the design changes as the mug warms up with a hot drink.",
+      "A ceramic mug with a heat-sensitive black finish. Pour in a hot drink and a printed 'Walk with me' scene appears.",
+      "Arrives in its own foam-lined box.",
     ],
-    specifications: [{ label: "Material", value: "Ceramic" }, ...packed(420, "175 × 125 × 140")],
+    specifications: [
+      { label: "Material", value: "Ceramic" },
+      { label: "Print", value: "'Walk with me'" },
+      ...packed(420, "175 × 125 × 140"),
+    ],
+    photoAlt: "The same mug shown black when cold and with a printed scene when hot.",
   }),
   launch({
     id: "fl-home-002",
@@ -99,15 +141,17 @@ export const launchProducts: readonly Product[] = [
     name: "Silicone Stretch Lids, Set of 3",
     category: "home",
     price: usd(16.99),
-    shortDescription: "Three stretchy silicone covers for bowls and containers.",
+    shortDescription: "Three petal-shaped silicone lids in three sizes for cups and bowls.",
     description: [
-      "A set of three silicone lids that stretch over bowls and containers to cover food.",
+      "Three petal-shaped silicone lids in three sizes that stretch over cups, bowls and containers.",
     ],
     specifications: [
+      { label: "Material", value: "Silicone" },
       { label: "Colours", value: "Blue, red and clear" },
-      { label: "In the set", value: "3 lids" },
+      { label: "In the set", value: "3 lids, 3 sizes" },
       ...packed(120, "150 × 150 × 30"),
     ],
+    photoAlt: "Three petal-shaped silicone lids in pink, purple and blue.",
   }),
   launch({
     id: "fl-home-003",
@@ -116,8 +160,13 @@ export const launchProducts: readonly Product[] = [
     category: "home",
     price: usd(13.99),
     shortDescription: "A reusable silicone bag that stands up on its own.",
-    description: ["A reusable silicone food storage bag that stands upright when filled."],
-    specifications: [{ label: "Colour", value: "Transparent" }, ...packed(95, "193 × 140 × 25")],
+    description: ["A reusable silicone food storage bag with a flat base, so it stands upright when filled."],
+    specifications: [
+      { label: "Material", value: "Silicone" },
+      { label: "Colour", value: "Transparent" },
+      ...packed(95, "193 × 140 × 25"),
+    ],
+    photoAlt: "Four translucent silicone storage bags standing on a kitchen counter.",
   }),
 
   // Tech
@@ -127,9 +176,18 @@ export const launchProducts: readonly Product[] = [
     name: "Foldable Laptop Stand",
     category: "tech",
     price: usd(29.99),
-    shortDescription: "A laptop stand that folds flat for your bag.",
-    description: ["A foldable stand that raises your laptop and folds flat when you're done."],
-    specifications: [{ label: "Colour", value: "Black" }, ...packed(730, "260 × 220 × 40")],
+    shortDescription: "A folding iron laptop stand with non-slip pads.",
+    description: [
+      "A foldable iron stand that raises your laptop and folds flat when you're done.",
+      "Four soft pads underneath and a ledge at the front keep the laptop from sliding. About 24.5 × 20 cm.",
+    ],
+    specifications: [
+      { label: "Material", value: "Iron" },
+      { label: "Colour", value: "Black" },
+      { label: "Size", value: "24.5 × 20 cm" },
+      ...packed(730, "260 × 220 × 40"),
+    ],
+    photoAlt: "A laptop raised on a black mesh folding stand on a white desk.",
   }),
   launch({
     id: "fl-tech-002",
@@ -137,9 +195,14 @@ export const launchProducts: readonly Product[] = [
     name: "Braided USB-C Cable",
     category: "tech",
     price: usd(10.99),
-    shortDescription: "A nylon-braided USB Type-C cable for charging and data.",
-    description: ["A USB Type-C cable with a braided nylon cover, for charging and data."],
-    specifications: [{ label: "Cover", value: "Braided nylon" }, ...packed(44, "120 × 50 × 30")],
+    shortDescription: "A nylon-braided USB-A to USB-C cable for charging and data.",
+    description: ["A USB-A to USB-C cable with a braided nylon cover, for charging and data on USB-C phones."],
+    specifications: [
+      { label: "Connectors", value: "USB-A to USB-C" },
+      { label: "Cover", value: "Braided nylon" },
+      ...packed(44, "120 × 50 × 30"),
+    ],
+    photoAlt: "The USB-A and USB-C ends of a black braided cable with yellow and blue flecks.",
   }),
   launch({
     id: "fl-tech-003",
@@ -147,40 +210,55 @@ export const launchProducts: readonly Product[] = [
     name: "Magnetic Cable Clips, Pack of 6",
     category: "tech",
     price: usd(13.99),
-    shortDescription: "Six magnetic clips that keep cables in place on your desk.",
-    description: ["A pack of six magnetic clips for keeping cables tidy and within reach."],
+    shortDescription: "Six small magnetic clips that keep cables in place.",
+    description: [
+      "A pack of six small magnetic clips (about 2.2 × 2.2 × 1.6 cm each) that hold charging and data cables within reach.",
+    ],
     specifications: [
       { label: "Colour", value: "Transparent white" },
       { label: "In the pack", value: "6 clips" },
+      { label: "Clip size", value: "2.2 × 2.2 × 1.6 cm" },
       ...packed(55, "80 × 60 × 19"),
     ],
+    photoAlt: "Six clear magnetic clips on a wooden desk, three holding cable ends.",
   }),
   launch({
     id: "fl-tech-004",
-    slug: "phone-stand",
-    name: "Phone Stand",
+    slug: "phone-ring-holder",
+    name: "Phone Ring Holder",
     category: "tech",
     price: usd(9.99),
-    shortDescription: "A compact stand that holds your phone upright.",
-    description: ["A small stand that holds your phone upright on a desk or table."],
-    specifications: [{ label: "Colour", value: "Black" }, ...packed(30, "100 × 100 × 20")],
+    shortDescription: "A metal finger ring for the back of your phone.",
+    description: [
+      "A metal ring holder for the back of your phone, for a steadier one-handed grip.",
+    ],
+    specifications: [
+      { label: "Material", value: "Metal" },
+      { label: "Colour", value: "Black" },
+      ...packed(30, "100 × 100 × 20"),
+    ],
+    photoAlt: "A black metal phone ring holder with the ring raised.",
   }),
 
   // Active
   launch({
     id: "fl-active-001",
     slug: "resistance-band",
-    name: "Resistance Band",
+    name: "Resistance Band, Light",
     category: "active",
     price: usd(12.99),
-    shortDescription: "A TPE exercise band for strength training.",
-    description: ["An exercise band made of TPE for strength and stretching workouts."],
+    shortDescription: "One light TPE exercise band for strength and stretching.",
+    description: [
+      "One TPE exercise loop band for strength training and stretching. Colours mark resistance levels: this is the yellow band, the lightest.",
+      "The photo shows the full colour range; you receive one yellow band.",
+    ],
     specifications: [
       { label: "Material", value: "TPE" },
       { label: "Colour", value: "Yellow" },
       { label: "Size", value: "2080 × 4.0 × 0.64 mm" },
       ...packed(89, "110 × 110 × 10"),
     ],
+    photoAlt: "Coiled exercise bands in purple, green, blue, black, red and yellow.",
   }),
   launch({
     id: "fl-active-002",
@@ -189,12 +267,15 @@ export const launchProducts: readonly Product[] = [
     category: "active",
     price: usd(28.99),
     shortDescription: "A wide-mouth stainless steel vacuum bottle.",
-    description: ["A portable vacuum-insulated stainless steel bottle with a wide mouth."],
+    description: [
+      "A 420 ml vacuum-insulated stainless steel bottle with a wide mouth. Sold in white; the photo shows other colours.",
+    ],
     specifications: [
       { label: "Capacity", value: "420 ml" },
       { label: "Colour", value: "White" },
       ...packed(402, "237 × 88 × 88"),
     ],
+    photoAlt: "Two people holding insulated bottles in pale blue and pink.",
   }),
   launch({
     id: "fl-active-003",
@@ -202,9 +283,17 @@ export const launchProducts: readonly Product[] = [
     name: "Collapsible Water Bottle",
     category: "active",
     price: usd(16.99),
-    shortDescription: "A silicone bottle with a handle that folds down when empty.",
-    description: ["A silicone water bottle with a carry handle. It collapses to save space when empty."],
-    specifications: [{ label: "Colour", value: "Light grey" }, ...packed(170, "95 × 90 × 70")],
+    shortDescription: "A silicone bottle with a screw-on lid that folds flat when empty.",
+    description: [
+      "A water bottle made of silicone and PP, with a screw-on lid and a carry handle. It folds flat when empty.",
+      "Sold in light grey.",
+    ],
+    specifications: [
+      { label: "Material", value: "Silicone and PP" },
+      { label: "Colour", value: "Light grey" },
+      ...packed(170, "95 × 90 × 70"),
+    ],
+    photoAlt: "Collapsible bottles in green, blue, grey and pink, shown open and folded flat.",
   }),
   launch({
     id: "fl-active-004",
@@ -212,13 +301,16 @@ export const launchProducts: readonly Product[] = [
     name: "Quick-Dry Sports Towel",
     category: "active",
     price: usd(12.99),
-    shortDescription: "A microfibre towel for sport and travel.",
-    description: ["A microfibre sports towel for the gym, outdoors and travel."],
+    shortDescription: "A soft microfibre towel for the gym and travel.",
+    description: [
+      "A microfibre sports towel for the gym, running and travel. Sold in blue; the photo shows another colour.",
+    ],
     specifications: [
       { label: "Material", value: "Microfibre" },
       { label: "Colour", value: "Blue" },
       ...packed(120, "180 × 220 × 20"),
     ],
+    photoAlt: "A woman in a gym holding a purple microfibre towel behind her shoulders.",
   }),
   launch({
     id: "fl-active-005",
@@ -226,9 +318,18 @@ export const launchProducts: readonly Product[] = [
     name: "Speed Jump Rope",
     category: "active",
     price: usd(15.99),
-    shortDescription: "A wire speed rope for cardio training.",
-    description: ["A jump rope with a metal wire cable, made for fast skipping."],
-    specifications: [{ label: "Colour", value: "Black" }, ...packed(160, "190 × 160 × 20")],
+    shortDescription: "A steel-wire speed rope with aluminium handles.",
+    description: [
+      "A speed jump rope with a steel wire cable, aluminium alloy handles and bearings in each handle.",
+      "Sold in black; the photo shows another colour.",
+    ],
+    specifications: [
+      { label: "Cable", value: "Steel wire" },
+      { label: "Handles", value: "Aluminium alloy" },
+      { label: "Colour", value: "Black" },
+      ...packed(160, "190 × 160 × 20"),
+    ],
+    photoAlt: "A purple speed jump rope with metal handles.",
   }),
 
   // Tools
@@ -238,8 +339,11 @@ export const launchProducts: readonly Product[] = [
     name: "Screwdriver Set, 32-in-1",
     category: "tools",
     price: usd(17.99),
-    shortDescription: "A compact screwdriver set with interchangeable bits.",
-    description: ["A 32-piece screwdriver set for small repairs around the home."],
+    shortDescription: "A compact screwdriver set with interchangeable bits in a carry case.",
+    description: [
+      "A 32-piece screwdriver set in a carry case, for small repairs on electronics and around the home.",
+    ],
     specifications: [{ label: "Pieces", value: "32" }, ...packed(245, "155 × 103 × 30")],
+    photoAlt: "An orange and black case holding rows of screwdriver bits.",
   }),
 ];
