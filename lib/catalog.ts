@@ -10,7 +10,8 @@
  * functions so pages stay in the static shell and can be revalidated on
  * demand.
  */
-import { demoCollections, demoProducts } from "./data/demo-catalog";
+import { launchProducts } from "./data/catalog";
+import { demoCollections } from "./data/demo-catalog";
 import type {
   CartCatalogEntry,
   Collection,
@@ -47,7 +48,7 @@ export async function getProducts({
   category,
   limit,
 }: ProductQuery = {}): Promise<readonly Product[]> {
-  const products = demoProducts.filter(
+  const products = launchProducts.filter(
     (product) =>
       isPublished(product) && (!category || product.category === category),
   );
@@ -55,7 +56,7 @@ export async function getProducts({
 }
 
 export async function getProduct(slug: string): Promise<Product | undefined> {
-  return demoProducts.find(
+  return launchProducts.find(
     (product) => product.slug === slug && isPublished(product),
   );
 }
