@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Arrow } from "@/components/ui/button";
 import type { Product } from "@/lib/types";
 import { ProductMedia } from "./product-media";
-import { ProductPrice } from "./product-price";
+import { MarketPrice } from "./market-price";
 
 export const productGridSizes =
   "(min-width: 90rem) 320px, (min-width: 64rem) 25vw, (min-width: 48rem) 33vw, 50vw";
@@ -47,7 +47,7 @@ export function ProductCard({
             {product.name}
           </Link>
         </h3>
-        <ProductPrice price={product.price} className="mt-1 text-sm" />
+        <MarketPrice price={product.price} marketPrices={product.marketPrices} className="mt-1 text-sm" />
         <span
           aria-hidden="true"
           className="mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-semibold text-foreground"

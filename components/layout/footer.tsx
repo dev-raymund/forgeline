@@ -88,7 +88,7 @@ export async function Footer() {
         </p>
         <p className="flex items-center gap-2">
           <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />
-          Preview store: prices are previews and orders are not open yet.
+          Secure checkout with PayPal. Questions? hello@forgeline.live
         </p>
       </Container>
     </footer>

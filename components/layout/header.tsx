@@ -6,6 +6,7 @@ import { Wordmark } from "@/components/ui/wordmark";
 import { getCollections } from "@/lib/catalog";
 import { companyLinks } from "@/lib/site";
 import { HeaderShell } from "./header-shell";
+import { MarketSelect } from "./market-select";
 import { MobileNav, type CollectionNavItem } from "./mobile-nav";
 
 const quietLink =
@@ -44,6 +45,7 @@ export async function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
+          <MarketSelect className="hidden xl:flex" />
           <Link href="/about" className={`hidden lg:block ${quietLink}`}>
             About
           </Link>

@@ -1,0 +1,11 @@
+{
+  // Preview copy for reviewing branches before they go live. No custom
+  // domain; sandbox checkout; never indexed (DEPLOY_ENV is not set).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "forgeline-preview",
+  "main": ".open-next/worker.js",
+  "workers_dev": true,
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" }
+}

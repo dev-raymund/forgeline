@@ -76,15 +76,31 @@ export default async function AboutPage() {
           </dl>
         </AboutSection>
 
-        <AboutSection id="about-status" title="Where we are now">
-          <p className="text-base text-muted">
-            {site.name} is preparing for launch. The products on the site are
-            our first range, shown at preview prices that may change before
-            launch, and ordering is not yet available.
-          </p>
-          <ButtonLink href="/shop" variant="secondary" className="mt-8">
-            Preview the shop
-          </ButtonLink>
+        <AboutSection id="about-status" title="How we work">
+          <div className="space-y-5 text-base text-muted">
+            <p>
+              {site.name} is a small, independent online store run from the Philippines. We choose
+              each product ourselves and work with fulfilment partners who pack and ship orders from
+              their warehouses in China.
+            </p>
+            <p>
+              Every price includes tracked shipping to the United States or Australia. Orders ship
+              within 3 business days and usually arrive 7 to 15 business days later. If something
+              arrives damaged, faulty or wrong, tell us within 30 days and we&apos;ll replace it or
+              refund you.
+            </p>
+            <p>
+              Payments go through PayPal, so we never see your card details. If you have a question
+              before or after you buy, email us
+              {site.contactEmail ? ` at ${site.contactEmail}` : ""} and a real person will reply.
+            </p>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="/shop">Shop the range</ButtonLink>
+            <ButtonLink href="/shipping" variant="secondary">
+              Shipping and returns
+            </ButtonLink>
+          </div>
         </AboutSection>
       </div>
     </Container>

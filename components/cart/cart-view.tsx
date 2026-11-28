@@ -2,56 +2,32 @@
 
 import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
+import { MarketSelect } from "@/components/layout/market-select";
 import { ProductMedia } from "@/components/product/product-media";
 import { ProductPrice } from "@/components/product/product-price";
 import { ButtonLink } from "@/components/ui/button";
-import { PayPalCheckout } from "./paypal-checkout";
+import { LockIcon } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  MAX_LINE_QUANTITY,
-  removeFromCart,
-  setLineQuantity,
-  useCartLines,
-  useHydrated,
-} from "@/lib/cart";
-import { formatCount, formatMoney } from "@/lib/format";
-import { setMarket, useMarket } from "@/lib/market-store";
-import { MARKETS, isMarket } from "@/lib/markets";
-import { multiplyMoney, sumMoney } from "@/lib/money";
-import type { CartCatalogEntry, Money } from "@/lib/types";
+import { MAX_LINE_QUANTITY, removeFromCart, setLineQuantity, useHydrated } from "@/lib/cart";
+import type { CartCatalogEntry } from "@/lib/types";
+import { OrderTotals } from "./order-totals";
+import { useCartItems } from "./use-cart-items";
 
 const stepperButton =
   "h-full w-10 text-lg transition-colors hover:bg-surface disabled:text-line-strong disabled:hover:bg-transparent";
 
 export function CartView({
   catalog,
-  paypalClientId,
+  checkoutEnabled,
 }: {
   catalog: readonly CartCatalogEntry[];
-  /** Set only when checkout is enabled on this deployment. */
-  paypalClientId?: string;
+  /** True only when checkout is switched on for this deployment. */
+  checkoutEnabled: boolean;
 }) {
   const hydrated = useHydrated();
-  const lines = useCartLines();
-  const market = useMarket();
+  const { market, items, itemCount, subtotal } = useCartItems(catalog);
   const regionRef = useRef<HTMLDivElement>(null);
   const [announcement, setAnnouncement] = useState("");
-  const [paidOrderId, setPaidOrderId] = useState<string | null>(null);
-
-  if (paidOrderId) {
-    return (
-      <div role="status" className="py-16 text-center md:py-24">
-        <p className="text-lg font-medium">Thank you. Your payment is complete.</p>
-        <p className="mx-auto mt-2 max-w-prose text-sm text-muted">
-          Your order reference is <span className="font-mono">{paidOrderId}</span>. PayPal has
-          emailed you a receipt, and we&apos;ll email you when your order ships.
-        </p>
-        <ButtonLink href="/shop" className="mt-8">
-          Continue shopping
-        </ButtonLink>
-      </div>
-    );
-  }
 
   if (!hydrated) {
     return (
@@ -70,16 +46,6 @@ export function CartView({
     regionRef.current?.focus();
   };
 
-  const byId = new Map(catalog.map((entry) => [entry.id, entry]));
-  const items = lines.flatMap((line) => {
-    const product = byId.get(line.productId);
-    if (!product) return [];
-    const variant = product.variants.find((v) => v.id === line.variantId);
-    const unitPrice: Money | undefined =
-      variant?.price ?? product.marketPrices?.[market] ?? product.price;
-    return [{ line, product, variant, unitPrice }];
-  });
-
   let content: ReactNode;
 
   if (items.length === 0) {
@@ -95,15 +61,6 @@ export function CartView({
       </div>
     );
   } else {
-    const itemCount = items.reduce((total, item) => total + item.line.quantity, 0);
-    const lineTotals = items.map((item) =>
-      item.unitPrice ? multiplyMoney(item.unitPrice, item.line.quantity) : undefined,
-    );
-    const allPriced = lineTotals.every((total) => total !== undefined);
-    const subtotal = allPriced
-      ? sumMoney(lineTotals.filter((total): total is Money => total !== undefined))
-      : undefined;
-
     content = (
       <div className="grid gap-12 py-10 lg:grid-cols-12 lg:gap-16">
         <section aria-labelledby="cart-items" className="lg:col-span-8">
@@ -197,55 +154,28 @@ export function CartView({
         </section>
 
         <aside aria-labelledby="cart-summary" className="lg:col-span-4">
-          <div className="rounded-md border border-line p-6 lg:sticky lg:top-24">
-            <h2 id="cart-summary" className="text-sm font-medium">
-              Summary
+          <div className="rounded-lg border border-line bg-surface/60 p-6 lg:sticky lg:top-24">
+            <h2 id="cart-summary" className="text-base font-medium">
+              Order summary
             </h2>
-            <dl className="mt-4 divide-y divide-line text-sm">
-              <div className="flex justify-between py-3">
-                <dt className="text-muted">Items</dt>
-                <dd className="tabular-nums">{formatCount(itemCount, "item")}</dd>
-              </div>
-              <div className="flex justify-between gap-4 py-3">
-                <dt className="text-muted">Subtotal</dt>
-                <dd className="text-right">
-                  {subtotal ? (
-                    <span className="tabular-nums">{formatMoney(subtotal)}</span>
-                  ) : (
-                    <span className="text-muted">Pricing coming soon</span>
-                  )}
-                </dd>
-              </div>
-            </dl>
-            <label className="mt-4 flex items-center justify-between gap-4 text-sm">
-              <span className="text-muted">Ship to</span>
-              <select
-                value={market}
-                onChange={(event) => {
-                  if (isMarket(event.target.value)) setMarket(event.target.value);
-                }}
-                className="rounded-full border border-line-strong bg-background px-3 py-1.5 text-sm"
-              >
-                {MARKETS.map((option) => (
-                  <option key={option.code} value={option.code}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {paypalClientId && subtotal ? (
-              <PayPalCheckout
-                clientId={paypalClientId}
-                lines={lines}
-                market={market}
-                onPaid={setPaidOrderId}
-              />
+            <MarketSelect className="mt-4 justify-between" />
+            <div className="mt-2">
+              <OrderTotals itemCount={itemCount} subtotal={subtotal} market={market} />
+            </div>
+            {checkoutEnabled && subtotal ? (
+              <ButtonLink href="/checkout" variant="accent" size="lg" className="mt-6 w-full">
+                <LockIcon className="size-4" />
+                Checkout
+              </ButtonLink>
             ) : (
-              <p className="mt-6 rounded-md bg-surface p-4 text-xs leading-relaxed text-muted">
-                Checkout is not available during the preview. Your cart is saved
-                in this browser only.
+              <p className="mt-6 rounded-md bg-background p-4 text-xs leading-relaxed text-muted">
+                Checkout is not available right now. Your cart is saved in this browser.
               </p>
             )}
+            <p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted">
+              <LockIcon className="size-3.5" />
+              Secure payment with PayPal or card
+            </p>
           </div>
         </aside>
       </div>

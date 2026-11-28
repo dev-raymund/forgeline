@@ -39,10 +39,10 @@ export default async function HomePage() {
         <Container className="pb-section">
           <SectionHeading
             id="featured-title"
-            eyebrow="First range"
+            eyebrow="The range"
             title="Selected essentials"
             ghost="Essentials"
-            description="A preview of the range. Prices are previews, and photos and full specifications are added before launch."
+            description="Useful everyday essentials. Prices include tracked shipping to the US and Australia."
             action={{ href: "/shop", label: "Shop all" }}
           />
           <ProductGrid products={featured} />

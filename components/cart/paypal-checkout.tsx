@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { clearCart, type CartLine } from "@/lib/cart";
+import type { CustomerDetails } from "@/lib/address";
+import type { OrderSummary } from "@/lib/checkout";
 import type { Market } from "@/lib/markets";
 
 interface PayPalButtons {
@@ -73,13 +74,16 @@ export function PayPalCheckout({
   clientId,
   lines,
   market,
+  customer,
   onPaid,
 }: {
   clientId: string;
   lines: readonly CartLine[];
   market: Market;
+  /** Validated delivery details from the checkout form. */
+  customer: CustomerDetails;
   /** Called once the payment is captured; the parent shows the confirmation. */
-  onPaid: (orderId: string) => void;
+  onPaid: (summary: OrderSummary) => void;
 }) {
   const onPaidRef = useRef(onPaid);
   useEffect(() => {
@@ -88,12 +92,14 @@ export function PayPalCheckout({
   const container = useRef<HTMLDivElement>(null);
   const linesRef = useRef(lines);
   const marketRef = useRef(market);
+  const customerRef = useRef(customer);
   const [status, setStatus] = useState<Status>(() => initialStatus());
 
   useEffect(() => {
     linesRef.current = lines;
     marketRef.current = market;
-  }, [lines, market]);
+    customerRef.current = customer;
+  }, [lines, market, customer]);
 
   // PayPal sometimes uses a full-page redirect instead of a popup and returns
   // here with ?paypal=return&token=<order id>&PayerID=...; finish (capture) the
@@ -110,9 +116,9 @@ export function PayPalCheckout({
     if (!redirectReturn) return;
     window.history.replaceState(null, "", window.location.pathname);
     if (!redirectReturn.approved) return;
-    post<{ orderId: string }>("/api/checkout/capture", { orderId: redirectReturn.token })
-      .then(({ orderId }) => {
-        onPaidRef.current(orderId);
+    post<OrderSummary>("/api/checkout/capture", { orderId: redirectReturn.token })
+      .then((summary) => {
+        onPaidRef.current(summary);
         clearCart();
       })
       .catch((error: unknown) =>
@@ -136,15 +142,16 @@ export function PayPalCheckout({
             const { orderId } = await post<{ orderId: string }>("/api/checkout/create", {
               lines: linesRef.current.map((l) => ({ productId: l.productId, quantity: l.quantity })),
               market: marketRef.current,
+              customer: customerRef.current,
             });
             return orderId;
           },
           onApprove: async ({ orderID }) => {
             try {
-              const { orderId } = await post<{ orderId: string }>("/api/checkout/capture", {
+              const summary = await post<OrderSummary>("/api/checkout/capture", {
                 orderId: orderID,
               });
-              onPaidRef.current(orderId);
+              onPaidRef.current(summary);
               clearCart();
             } catch (error) {
               setStatus({
@@ -181,24 +188,7 @@ export function PayPalCheckout({
   }
 
   return (
-    <div className="mt-6">
-      <p className="mb-3 text-xs leading-relaxed text-muted">
-        Pay securely with PayPal or a card through PayPal. Prices include shipping to{" "}
-        {market === "AU" ? "Australia" : "the United States"}, and your PayPal delivery address
-        must be in that country. By paying you agree to our{" "}
-        <Link href="/terms" className="underline underline-offset-4">
-          terms
-        </Link>
-        ; see{" "}
-        <Link href="/shipping" className="underline underline-offset-4">
-          shipping
-        </Link>{" "}
-        and{" "}
-        <Link href="/returns" className="underline underline-offset-4">
-          returns
-        </Link>
-        .
-      </p>
+    <div>
       <div ref={container} />
       {status.kind === "error" && (
         <p role="alert" className="mt-3 text-sm text-accent-ink">
