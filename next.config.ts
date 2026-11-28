@@ -3,8 +3,8 @@ import { isIndexingEnabled } from "./lib/seo";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: false,
+
   env: {
     // Resolved once per build and inlined, so rendering never reads the clock
     // and pages stay fully static (used for the footer copyright year).

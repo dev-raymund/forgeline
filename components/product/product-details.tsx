@@ -7,6 +7,7 @@ import { getCollection, getProduct, getRelatedProducts } from "@/lib/catalog";
 import { AddToCart } from "./add-to-cart";
 import { ProductGrid } from "./product-grid";
 import { ProductMedia } from "./product-media";
+import { formatMoney } from "@/lib/format";
 import { ProductPrice } from "./product-price";
 
 /**
@@ -85,6 +86,13 @@ export async function ProductDetails({
               {product.name}
             </h1>
             <ProductPrice price={product.price} className="mt-3 text-lg" />
+            {product.marketPrices?.AU && (
+              <p className="mt-1 text-sm text-muted">
+                Shipping included to the United States. Australia:{" "}
+                <span className="tabular-nums">{formatMoney(product.marketPrices.AU)}</span>, shipping
+                included.
+              </p>
+            )}
             <p className="mt-6 text-base text-muted">
               {product.shortDescription}
             </p>

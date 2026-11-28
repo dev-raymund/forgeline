@@ -5,6 +5,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { ProductMedia } from "@/components/product/product-media";
 import { ProductPrice } from "@/components/product/product-price";
 import { ButtonLink } from "@/components/ui/button";
+import { PayPalCheckout } from "./paypal-checkout";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   MAX_LINE_QUANTITY,
@@ -14,6 +15,8 @@ import {
   useHydrated,
 } from "@/lib/cart";
 import { formatCount, formatMoney } from "@/lib/format";
+import { setMarket, useMarket } from "@/lib/market-store";
+import { MARKETS, isMarket } from "@/lib/markets";
 import { multiplyMoney, sumMoney } from "@/lib/money";
 import type { CartCatalogEntry, Money } from "@/lib/types";
 
@@ -22,13 +25,33 @@ const stepperButton =
 
 export function CartView({
   catalog,
+  paypalClientId,
 }: {
   catalog: readonly CartCatalogEntry[];
+  /** Set only when checkout is enabled on this deployment. */
+  paypalClientId?: string;
 }) {
   const hydrated = useHydrated();
   const lines = useCartLines();
+  const market = useMarket();
   const regionRef = useRef<HTMLDivElement>(null);
   const [announcement, setAnnouncement] = useState("");
+  const [paidOrderId, setPaidOrderId] = useState<string | null>(null);
+
+  if (paidOrderId) {
+    return (
+      <div role="status" className="py-16 text-center md:py-24">
+        <p className="text-lg font-medium">Thank you. Your payment is complete.</p>
+        <p className="mx-auto mt-2 max-w-prose text-sm text-muted">
+          Your order reference is <span className="font-mono">{paidOrderId}</span>. PayPal has
+          emailed you a receipt, and we&apos;ll email you when your order ships.
+        </p>
+        <ButtonLink href="/shop" className="mt-8">
+          Continue shopping
+        </ButtonLink>
+      </div>
+    );
+  }
 
   if (!hydrated) {
     return (
@@ -52,7 +75,8 @@ export function CartView({
     const product = byId.get(line.productId);
     if (!product) return [];
     const variant = product.variants.find((v) => v.id === line.variantId);
-    const unitPrice: Money | undefined = variant?.price ?? product.price;
+    const unitPrice: Money | undefined =
+      variant?.price ?? product.marketPrices?.[market] ?? product.price;
     return [{ line, product, variant, unitPrice }];
   });
 
@@ -193,10 +217,35 @@ export function CartView({
                 </dd>
               </div>
             </dl>
-            <p className="mt-6 rounded-md bg-surface p-4 text-xs leading-relaxed text-muted">
-              Checkout is not available during the preview. Your cart is saved
-              in this browser only.
-            </p>
+            <label className="mt-4 flex items-center justify-between gap-4 text-sm">
+              <span className="text-muted">Ship to</span>
+              <select
+                value={market}
+                onChange={(event) => {
+                  if (isMarket(event.target.value)) setMarket(event.target.value);
+                }}
+                className="rounded-full border border-line-strong bg-background px-3 py-1.5 text-sm"
+              >
+                {MARKETS.map((option) => (
+                  <option key={option.code} value={option.code}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {paypalClientId && subtotal ? (
+              <PayPalCheckout
+                clientId={paypalClientId}
+                lines={lines}
+                market={market}
+                onPaid={setPaidOrderId}
+              />
+            ) : (
+              <p className="mt-6 rounded-md bg-surface p-4 text-xs leading-relaxed text-muted">
+                Checkout is not available during the preview. Your cart is saved
+                in this browser only.
+              </p>
+            )}
           </div>
         </aside>
       </div>

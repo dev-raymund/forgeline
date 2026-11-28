@@ -7,12 +7,8 @@ import { getProduct, getProductSlugs } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { isIndexableProduct } from "@/lib/seo";
 
-/**
- * Product pages must be fully static. This also makes the first request for
- * an unknown slug wait for the finished render, so notFound() returns a real
- * 404 status instead of streaming a fallback shell with a 200.
- */
-export const ensureStatic = "navigation";
+/** Pages are fully static. Only prerendered slugs exist; any other slug is a real 404. */
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const slugs = await getProductSlugs();

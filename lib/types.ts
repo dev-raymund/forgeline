@@ -81,8 +81,10 @@ export interface Product {
   readonly category: CollectionSlug;
   readonly images: readonly ProductImage[];
   readonly sku?: string;
-  /** Omitted until pricing research is complete. */
+  /** Omitted until pricing research is complete. US price, shown by default. */
   readonly price?: Money;
+  /** Price per market where it differs from the US price (shipping included). */
+  readonly marketPrices?: Partial<Record<"US" | "AU", Money>>;
   readonly variants?: readonly ProductVariant[];
   readonly specifications?: readonly ProductSpecification[];
   readonly status: PublicationStatus;
@@ -98,5 +100,6 @@ export interface CartCatalogEntry {
   readonly collectionName: string;
   readonly image?: ProductImage;
   readonly price?: Money;
+  readonly marketPrices?: Partial<Record<"US" | "AU", Money>>;
   readonly variants: readonly Pick<ProductVariant, "id" | "name" | "price">[];
 }

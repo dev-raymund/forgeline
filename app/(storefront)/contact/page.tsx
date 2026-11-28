@@ -28,7 +28,9 @@ export default function ContactPage() {
     {
       label: "Order support",
       value: (
-        <span className="text-muted">Available once ordering opens</span>
+        <span>
+          Email us with your order reference. We reply within 2 business days.
+        </span>
       ),
     },
   ];
@@ -38,7 +40,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Get in touch"
-        description={`${site.name} is preparing for launch. Support channels are being set up and will be listed here before the store opens.`}
+        description="Questions about a product or an order? Email us and we'll help."
       />
 
       <section
