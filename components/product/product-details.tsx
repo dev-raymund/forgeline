@@ -9,6 +9,7 @@ import { ProductGrid } from "./product-grid";
 import { ProductMedia } from "./product-media";
 import { formatMoney } from "@/lib/format";
 import { ProductPrice } from "./product-price";
+import { productJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 /**
  * Product detail content. Reads the URL param inside the page's Suspense
@@ -32,6 +33,14 @@ export async function ProductDetails({
 
   return (
     <>
+      {!product.isDemo && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(productJsonLd(product)),
+          }}
+        />
+      )}
       <div className="pt-6 md:pt-8">
         <Breadcrumbs
           items={[
