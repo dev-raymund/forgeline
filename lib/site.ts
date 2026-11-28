@@ -5,7 +5,7 @@ export interface SiteConfig {
   readonly description: string;
   readonly url: string;
   readonly locale: string;
-  /** Public support address. Left unset until support channels are confirmed. */
+  /** Public support address (forwards to the owner through Cloudflare Email Routing). */
   readonly contactEmail?: string;
 }
 
@@ -17,6 +17,7 @@ export const site: SiteConfig = {
     "Discover thoughtfully selected everyday essentials for your home, work, travel and active lifestyle.",
   url: "https://forgeline.live",
   locale: "en_US",
+  contactEmail: "hello@forgeline.live",
 };
 
 export interface NavLink {
