@@ -2,15 +2,14 @@
  * Search engine indexing switch.
  *
  * Indexing is enabled only when ALL of these are true:
- *   1. VERCEL_ENV is "production".
- *   2. The canonical domain (site.url) and Vercel's production domain
- *      (VERCEL_PROJECT_PRODUCTION_URL) are both forgeline.live.
+ *   1. The build is a production deployment: DEPLOY_ENV is "production"
+ *      (set by the Cloudflare Workers deploy) or VERCEL_ENV is "production".
+ *   2. The canonical domain (site.url) is forgeline.live.
  *   3. INDEXING_ENABLED is exactly "true". Missing or any other value
  *      (including "TRUE" or "1") keeps indexing disabled.
  *
  * Pages, robots.txt and sitemap.xml are prerendered, so these values are read
- * at build time: change them in Vercel and redeploy. See README, "Search
- * engine indexing".
+ * at build time: set them in the build environment and redeploy.
  *
  * next.config.ts imports this file, so keep it free of path aliases and of
  * runtime imports from React or Next.js.
@@ -23,16 +22,15 @@ export const PRODUCTION_HOST = "forgeline.live";
 
 type Env = Readonly<Record<string, string | undefined>>;
 
-/** True for Vercel production deployments only (not previews or local builds). */
+/** True for production deployments only (not previews or local builds). */
 export function isProductionDeployment(env: Env = process.env): boolean {
-  return env.VERCEL_ENV === "production";
+  return env.DEPLOY_ENV === "production" || env.VERCEL_ENV === "production";
 }
 
 export function isIndexingEnabled(env: Env = process.env): boolean {
   return (
     isProductionDeployment(env) &&
     new URL(site.url).host === PRODUCTION_HOST &&
-    env.VERCEL_PROJECT_PRODUCTION_URL === PRODUCTION_HOST &&
     env.INDEXING_ENABLED === "true"
   );
 }
@@ -58,6 +56,10 @@ export const STATIC_INDEXABLE_PATHS = [
   "/collections",
   "/about",
   "/contact",
+  "/shipping",
+  "/returns",
+  "/privacy",
+  "/terms",
 ] as const;
 
 /** A product may be listed for search engines only if it is real and published. */

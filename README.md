@@ -103,8 +103,8 @@ Art direction: one studio set with a warm cream seamless backdrop, soft daylight
 
 Indexing is **off by default**. It is controlled by the server-side environment variable `INDEXING_ENABLED` and the logic in `lib/seo.ts`. Indexing is enabled only when **all** of these are true:
 
-1. `VERCEL_ENV` is `production` (set by Vercel).
-2. The canonical domain (`site.url` in `lib/site.ts`) and Vercel's production domain (`VERCEL_PROJECT_PRODUCTION_URL`, set by Vercel) are both `forgeline.live`.
+1. The build is a production build: `DEPLOY_ENV=production` (set when building for Cloudflare Workers) or `VERCEL_ENV=production` (set by Vercel).
+2. The canonical domain (`site.url` in `lib/site.ts`) is `forgeline.live`.
 3. `INDEXING_ENABLED` is exactly `true`. If it is missing, or set to anything else (`TRUE`, `1`, `yes`), indexing stays off.
 
 | | Preview / local build | Production, indexing off | Production, indexing on |
@@ -123,18 +123,25 @@ Notes:
 
 ### Enabling indexing at launch
 
-1. Replace the demo catalog with real, published products (`isDemo: false`).
-2. In Vercel, go to **Project → Settings → Domains** and add `forgeline.live` as the production domain. `VERCEL_PROJECT_PRODUCTION_URL` must resolve to `forgeline.live`; `www` should redirect to it.
-3. In Vercel, go to **Project → Settings → Environment Variables** and add `INDEXING_ENABLED` = `true` for the **Production** environment only.
-4. Redeploy production. The variable is read at build time.
-5. Verify on `https://forgeline.live`:
-   - `/robots.txt` shows `Allow: /` and a `Sitemap:` line.
-   - `/sitemap.xml` lists real URLs and no demo products.
-   - The page source contains `<meta name="robots" content="index, follow">`.
-   - `curl -I https://forgeline.live/` returns no `X-Robots-Tag` header.
-6. Submit `https://forgeline.live/sitemap.xml` in Google Search Console.
+The site is hosted on Cloudflare Workers (OpenNext). The values are read at build time, so pass them to both the build and the deploy:
 
-To turn indexing off again, remove the variable (or set it to anything other than `true`) and redeploy.
+```sh
+DEPLOY_ENV=production INDEXING_ENABLED=true npx opennextjs-cloudflare build
+npx wrangler deploy --var DEPLOY_ENV:production --var INDEXING_ENABLED:true
+```
+
+(Checkout variables must be passed too while checkout is on; see `lib/checkout.ts`.)
+
+Then verify on `https://forgeline.live`:
+
+- `/robots.txt` shows `Allow: /` and a `Sitemap:` line.
+- `/sitemap.xml` lists real URLs and no demo products.
+- The page source contains `<meta name="robots" content="index, follow">`.
+- `curl -I https://forgeline.live/` returns no `X-Robots-Tag` header.
+
+Finally, submit `https://forgeline.live/sitemap.xml` in Google Search Console.
+
+To turn indexing off again, build and deploy without `INDEXING_ENABLED=true`.
 
 ## Deployment
 
