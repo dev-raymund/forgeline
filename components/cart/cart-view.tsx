@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ProductMedia } from "@/components/product/product-media";
 import { ProductPrice } from "@/components/product/product-price";
 import { ButtonLink } from "@/components/ui/button";
@@ -37,11 +37,19 @@ export function CartView({
   const regionRef = useRef<HTMLDivElement>(null);
   const [announcement, setAnnouncement] = useState("");
   const [paidOrderId, setPaidOrderId] = useState<string | null>(null);
+  const thanksRef = useRef<HTMLHeadingElement>(null);
+
+  // The cart view is replaced by the confirmation, so move focus to it.
+  useEffect(() => {
+    if (paidOrderId) thanksRef.current?.focus();
+  }, [paidOrderId]);
 
   if (paidOrderId) {
     return (
       <div role="status" className="py-16 text-center md:py-24">
-        <p className="text-lg font-medium">Thank you. Your payment is complete.</p>
+        <h2 ref={thanksRef} tabIndex={-1} className="text-lg font-medium outline-none">
+          Thank you. Your payment is complete.
+        </h2>
         <p className="mx-auto mt-2 max-w-prose text-sm text-muted">
           Your order reference is <span className="font-mono">{paidOrderId}</span>. PayPal has
           emailed you a receipt, and we&apos;ll email you when your order ships.
@@ -222,7 +230,11 @@ export function CartView({
               <select
                 value={market}
                 onChange={(event) => {
-                  if (isMarket(event.target.value)) setMarket(event.target.value);
+                  const next = MARKETS.find((m) => m.code === event.target.value);
+                  if (next && isMarket(next.code)) {
+                    setMarket(next.code);
+                    setAnnouncement(`Shipping to ${next.label}. Prices updated.`);
+                  }
                 }}
                 className="rounded-full border border-line-strong bg-background px-3 py-1.5 text-sm"
               >
