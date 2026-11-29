@@ -15,6 +15,7 @@ import { useHydrated } from "@/lib/cart";
 import type { CustomerDetails } from "@/lib/address";
 import type { OrderSummary } from "@/lib/checkout";
 import { DeliveryForm } from "./delivery-form";
+import { usePayPalReturn } from "./paypal-return";
 import { formatMoney } from "@/lib/format";
 import { saveLastOrder } from "@/lib/last-order";
 import {
@@ -47,6 +48,24 @@ export function CheckoutView({
     },
     [router],
   );
+  const paypalReturn = usePayPalReturn(onPaid);
+
+  if (paypalReturn.kind === "processing") {
+    return (
+      <div role="status" className="mx-auto max-w-md py-24 text-center">
+        <LockIcon className="mx-auto size-6" />
+        <p className="mt-4 text-lg font-medium">Confirming your payment…</p>
+        <p className="mt-2 text-sm text-muted">This takes a few seconds. Please don&apos;t close this page.</p>
+      </div>
+    );
+  }
+
+  const returnNotice =
+    paypalReturn.kind === "cancelled"
+      ? "Payment cancelled. You have not been charged."
+      : paypalReturn.kind === "error"
+        ? paypalReturn.message
+        : null;
 
   if (!hydrated) {
     return (
@@ -72,6 +91,11 @@ export function CheckoutView({
   return (
     <div className="grid gap-10 py-10 lg:grid-cols-12 lg:gap-16">
       <div className="space-y-8 lg:col-span-7">
+        {returnNotice && (
+          <p role="alert" className="rounded-md border border-accent-ink/40 bg-surface p-4 text-sm text-accent-ink">
+            {returnNotice}
+          </p>
+        )}
         <section aria-labelledby="delivery" className="rounded-lg border border-line p-6">
           <h2 id="delivery" className="flex items-center gap-3 text-base font-medium">
             <span className="inline-flex size-6 items-center justify-center rounded-full bg-foreground text-xs text-cream">
