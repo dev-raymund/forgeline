@@ -57,18 +57,7 @@ async function post<T>(url: string, body: unknown): Promise<T> {
   return data;
 }
 
-function initialStatus(): Status {
-  const params = new URLSearchParams(window.location.search);
-  if (!params.get("token") || !params.get("paypal")) return { kind: "idle" };
-  return params.get("paypal") === "return" && params.get("PayerID")
-    ? { kind: "processing" }
-    : { kind: "error", message: "Payment cancelled. You have not been charged." };
-}
-
-type Status =
-  | { kind: "idle" }
-  | { kind: "processing" }
-  | { kind: "error"; message: string };
+type Status = { kind: "idle" } | { kind: "error"; message: string };
 
 export function PayPalCheckout({
   clientId,
@@ -93,41 +82,13 @@ export function PayPalCheckout({
   const linesRef = useRef(lines);
   const marketRef = useRef(market);
   const customerRef = useRef(customer);
-  const [status, setStatus] = useState<Status>(() => initialStatus());
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   useEffect(() => {
     linesRef.current = lines;
     marketRef.current = market;
     customerRef.current = customer;
   }, [lines, market, customer]);
-
-  // PayPal sometimes uses a full-page redirect instead of a popup and returns
-  // here with ?paypal=return&token=<order id>&PayerID=...; finish (capture) the
-  // payment then. This component only renders in the browser, after hydration.
-  const [redirectReturn] = useState(() => {
-    const params = new URLSearchParams(window.location.search);
-    const token = params.get("token");
-    const kind = params.get("paypal");
-    if (!token || !kind) return null;
-    return { token, approved: kind === "return" && Boolean(params.get("PayerID")) };
-  });
-
-  useEffect(() => {
-    if (!redirectReturn) return;
-    window.history.replaceState(null, "", window.location.pathname);
-    if (!redirectReturn.approved) return;
-    post<OrderSummary>("/api/checkout/capture", { orderId: redirectReturn.token })
-      .then((summary) => {
-        onPaidRef.current(summary);
-        clearCart();
-      })
-      .catch((error: unknown) =>
-        setStatus({
-          kind: "error",
-          message: error instanceof Error ? error.message : "The payment didn't go through.",
-        }),
-      );
-  }, [redirectReturn]);
 
   useEffect(() => {
     let buttons: PayPalButtons | undefined;
@@ -178,14 +139,6 @@ export function PayPalCheckout({
       void buttons?.close().catch(() => undefined);
     };
   }, [clientId]);
-
-  if (status.kind === "processing") {
-    return (
-      <p role="status" className="mt-6 rounded-md bg-surface p-4 text-sm">
-        Confirming your payment with PayPal…
-      </p>
-    );
-  }
 
   return (
     <div>
