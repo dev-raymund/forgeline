@@ -7,8 +7,8 @@ import { getCollection, getProduct, getRelatedProducts } from "@/lib/catalog";
 import { AddToCart } from "./add-to-cart";
 import { ProductGrid } from "./product-grid";
 import { ProductMedia } from "./product-media";
-import { formatMoney } from "@/lib/format";
-import { ProductPrice } from "./product-price";
+import { MarketPrice } from "./market-price";
+import { PurchaseNotes, ShippingIncluded } from "./purchase-notes";
 import { productJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 /**
@@ -94,14 +94,12 @@ export async function ProductDetails({
             <h1 className="mt-4 text-title font-light md:text-[2.75rem] md:leading-[1.05]">
               {product.name}
             </h1>
-            <ProductPrice price={product.price} className="mt-3 text-lg" />
-            {product.marketPrices?.AU && (
-              <p className="mt-1 text-sm text-muted">
-                Shipping included to the United States. Australia:{" "}
-                <span className="tabular-nums">{formatMoney(product.marketPrices.AU)}</span>, shipping
-                included.
-              </p>
-            )}
+            <MarketPrice
+              price={product.price}
+              marketPrices={product.marketPrices}
+              className="mt-4 text-2xl font-medium"
+            />
+            <ShippingIncluded />
             <p className="mt-6 text-base text-muted">
               {product.shortDescription}
             </p>
@@ -109,8 +107,13 @@ export async function ProductDetails({
             <div className="mt-8 border-t border-line pt-8">
               <AddToCart
                 productId={product.id}
+                name={product.name}
+                image={primaryImage}
+                price={product.price}
+                marketPrices={product.marketPrices}
                 variants={product.variants ?? []}
               />
+              <PurchaseNotes />
             </div>
 
             <section

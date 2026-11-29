@@ -18,12 +18,7 @@ export default async function CartPage() {
   return (
     <Container className="pb-section">
       <PageHeader eyebrow="Cart" title="Your cart" />
-      <CartView
-        catalog={catalog}
-        paypalClientId={
-          isCheckoutEnabled() ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID : undefined
-        }
-      />
+      <CartView catalog={catalog} checkoutEnabled={isCheckoutEnabled()} />
     </Container>
   );
 }
