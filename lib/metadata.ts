@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { robotsDirectives } from "./seo";
 import { site } from "./site";
+import { decimalPrice } from "./structured-data";
+import type { Product } from "./types";
 
 /**
  * Site-wide sharing image: a static PNG (public/og.png), rendered once from the
@@ -49,4 +51,60 @@ export function pageMetadata({
     // Always set, from the global switch, so a page can never loosen it.
     robots: robotsDirectives({ noIndex }),
   };
+}
+
+/**
+ * Product page metadata: the shared page metadata with the product's own
+ * photos as absolute Open Graph images. The Open Graph type is left out here
+ * because Next.js has no "product" type; the page renders og:type "product"
+ * and the price tags itself (see productOpenGraphTags).
+ */
+export function productMetadata(product: Product, { noIndex }: { noIndex: boolean }): Metadata {
+  const base = pageMetadata({
+    title: product.name,
+    description: product.shortDescription,
+    path: `/products/${product.slug}`,
+    noIndex,
+  });
+  const images =
+    product.images.length > 0
+      ? product.images.map((image) => ({
+          url: new URL(image.src, site.url).toString(),
+          width: image.width,
+          height: image.height,
+          alt: image.alt,
+        }))
+      : [{ ...socialImage, url: new URL(socialImage.url, site.url).toString() }];
+  return {
+    ...base,
+    openGraph: {
+      siteName: site.name,
+      locale: site.locale,
+      url: `/products/${product.slug}`,
+      title: `${product.name} — ${site.name}`,
+      description: product.shortDescription,
+      images,
+    },
+  };
+}
+
+/**
+ * Open Graph product tags (as `property` meta tags) for Facebook and
+ * Pinterest rich pins: og:type "product" and the US price in USD, shipping
+ * included. Price tags are omitted when the product has no price.
+ */
+export function productOpenGraphTags(product: Product): { property: string; content: string }[] {
+  const tags = [{ property: "og:type", content: "product" }];
+  if (product.price) {
+    const amount = decimalPrice(product.price.amount);
+    const currency = product.price.currency;
+    tags.push(
+      { property: "product:price:amount", content: amount },
+      { property: "product:price:currency", content: currency },
+      // Pinterest also reads the og:price form.
+      { property: "og:price:amount", content: amount },
+      { property: "og:price:currency", content: currency },
+    );
+  }
+  return tags;
 }
