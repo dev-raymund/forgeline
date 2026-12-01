@@ -41,6 +41,8 @@ export const metadata: Metadata = {
   // X falls back to each page's og:title, og:description and og:image.
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
+  // Google Search Console ownership (public by design; keep it to stay verified).
+  verification: { google: "abNpACfjY-MmGFJGb83Gc3AiDgn9-MekZk7OzQPNxik" },
 };
 
 export const viewport: Viewport = {
