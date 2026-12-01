@@ -3,8 +3,8 @@
  *
  * Prices are always computed here from the catalog; the browser only sends
  * product IDs and quantities. PayPal collects the buyer's payment and shipping
- * address, and its dashboard and emails are the order record for manual
- * fulfilment. Import this module only from Route Handlers.
+ * address. Captured orders are also stored (lib/orders.ts) for tracking and
+ * manual fulfilment. Import this module only from Route Handlers.
  *
  * Checkout is off unless CHECKOUT_ENABLED is "true" and PayPal credentials are
  * set. The live site keeps it off until launch.
@@ -13,6 +13,7 @@ import { getProducts } from "./catalog";
 import { MAX_LINE_QUANTITY } from "./cart-limits";
 import { checkCustomer, type CustomerDetails } from "./address";
 import { isMarket, type Market } from "./markets";
+import type { NewOrder } from "./orders";
 
 
 const PAYPAL_BASE = {
@@ -117,9 +118,17 @@ function customId(market: Market, customer: CustomerDetails): string {
   return `${market}|${customer.email}${customer.phone ? `|${customer.phone}` : ""}`.slice(0, 127);
 }
 
-function parseCustomId(value: string | undefined): { market?: Market; email?: string } {
-  const [market, email] = (value ?? "").split("|");
-  return { market: isMarket(market) ? market : undefined, email: email || undefined };
+function parseCustomId(value: string | undefined): {
+  market?: Market;
+  email?: string;
+  phone?: string;
+} {
+  const [market, email, phone] = (value ?? "").split("|");
+  return {
+    market: isMarket(market) ? market : undefined,
+    email: email || undefined,
+    phone: phone || undefined,
+  };
 }
 
 /**
@@ -206,7 +215,8 @@ interface PayPalOrder {
   purchase_units?: {
     custom_id?: string;
     amount?: PayPalMoney;
-    items?: { name: string; quantity: string; unit_amount: PayPalMoney }[];
+    items?: { name: string; sku?: string; quantity: string; unit_amount: PayPalMoney }[];
+    payments?: { captures?: { id?: string; status?: string }[] };
     shipping?: {
       name?: { full_name?: string };
       address?: {
@@ -233,11 +243,17 @@ export interface OrderSummary {
   email?: string;
 }
 
+/** A captured payment: the buyer's summary plus the full record to store. */
+export interface CapturedOrder {
+  summary: OrderSummary;
+  record: NewOrder;
+}
+
 /**
  * Captures an approved order, but only if it ships to a country we serve.
  * An order we refuse is never captured, so the buyer isn't charged.
  */
-export async function captureOrder(orderId: unknown) {
+export async function captureOrder(orderId: unknown): Promise<CapturedOrder> {
   if (typeof orderId !== "string" || !/^[A-Z0-9]{10,40}$/.test(orderId)) {
     throw new CheckoutError("Invalid order.", 400);
   }
@@ -246,7 +262,7 @@ export async function captureOrder(orderId: unknown) {
     throw new CheckoutError("The payment hasn't been approved yet. You have not been charged.", 409);
   }
   const unit = order.purchase_units?.[0];
-  const { market, email: contactEmail } = parseCustomId(unit?.custom_id);
+  const { market, email: contactEmail, phone } = parseCustomId(unit?.custom_id);
   const country = unit?.shipping?.address?.country_code;
   if (!isMarket(market) || country !== market) {
     const names: Record<Market, string> = { US: "the United States", AU: "Australia" };
@@ -287,5 +303,30 @@ export async function captureOrder(orderId: unknown) {
     ].filter((line): line is string => Boolean(line)),
     email: contactEmail ?? order.payer?.email_address,
   };
-  return summary;
+  const address = unit?.shipping?.address;
+  const record: NewOrder = {
+    id: captured.id,
+    market,
+    email: summary.email ?? "",
+    shipName: summary.shipToName ?? "",
+    shipAddress: {
+      line1: address?.address_line_1 ?? "",
+      ...(address?.address_line_2 ? { line2: address.address_line_2 } : {}),
+      city: address?.admin_area_2 ?? "",
+      state: address?.admin_area_1 ?? "",
+      postcode: address?.postal_code ?? "",
+      country: market,
+      ...(phone ? { phone } : {}),
+    },
+    items: (unit?.items ?? []).map((item) => ({
+      ...(item.sku ? { productId: item.sku } : {}),
+      name: item.name,
+      quantity: Number(item.quantity),
+      unitPrice: item.unit_amount.value,
+    })),
+    totalValue: summary.total.value,
+    currency: summary.total.currency_code,
+    paypalCaptureId: captured.purchase_units?.[0]?.payments?.captures?.[0]?.id,
+  };
+  return { summary, record };
 }

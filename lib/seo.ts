@@ -58,6 +58,7 @@ export const STATIC_INDEXABLE_PATHS = [
   "/contact",
   "/shipping",
   "/returns",
+  "/track",
   "/privacy",
   "/terms",
 ] as const;

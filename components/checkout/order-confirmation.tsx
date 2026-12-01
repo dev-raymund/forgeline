@@ -68,7 +68,11 @@ export function OrderConfirmation() {
               {" "}and a receipt is on its way to <span className="text-foreground">{order.email}</span>
             </>
           ) : null}
-          . Keep your order reference for any questions.
+          . Keep your order reference for any questions, and use it with your email to{" "}
+          <Link href="/track" className="text-foreground underline underline-offset-4">
+            track your order
+          </Link>
+          .
         </p>
         {order && (
           <p className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-line px-4 py-2 text-sm">
@@ -103,6 +107,9 @@ export function OrderConfirmation() {
 
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="/shop">Continue shopping</ButtonLink>
+          <ButtonLink href="/track" variant="secondary">
+            Track my order
+          </ButtonLink>
           <ButtonLink href="/contact" variant="secondary">
             Contact us
           </ButtonLink>

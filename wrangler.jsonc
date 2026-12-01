@@ -6,6 +6,15 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Paid orders, for order tracking and the owner's orders page (migrations/).
+  "d1_databases": [
+    {
+      "binding": "ORDERS_DB",
+      "database_name": "forgeline-orders",
+      "database_id": "4103a5d3-8526-4d16-bbc3-2944f7f3d092",
+      "migrations_dir": "migrations"
+    }
+  ],
   "routes": [
     { "pattern": "forgeline.live", "custom_domain": true },
     { "pattern": "www.forgeline.live", "custom_domain": true }
