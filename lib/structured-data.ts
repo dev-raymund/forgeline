@@ -2,7 +2,7 @@ import { site } from "./site";
 import type { Product } from "./types";
 
 /** Minor units (cents) to a decimal string, using integer arithmetic only. */
-function decimalPrice(amount: number): string {
+export function decimalPrice(amount: number): string {
   const whole = Math.trunc(amount / 100);
   const cents = Math.abs(amount % 100).toString().padStart(2, "0");
   return `${whole}.${cents}`;
