@@ -145,18 +145,42 @@ function AddedDrawer({
   const unit = marketPrices?.[market] ?? price;
   const itemCount = lines.reduce((total, line) => total + line.quantity, 0);
 
+  // Keep the latest onClose without re-running the focus effect on each render
+  // (which would pull focus back to the panel and lose the opener to restore).
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     panelRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onCloseRef.current();
+        return;
+      }
+      // The dialog is modal: keep Tab and Shift+Tab inside the panel.
+      if (event.key !== "Tab" || !panelRef.current) return;
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || active === panelRef.current)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
       previous?.focus();
     };
-  }, [onClose]);
+  }, []);
 
   // Rendered at the document root so no parent layout (sticky columns,
   // transforms) can clip it or place it under the header.
@@ -164,7 +188,8 @@ function AddedDrawer({
     <div className="fixed inset-0 z-[100]">
       <button
         type="button"
-        aria-label="Close"
+        tabIndex={-1}
+        aria-hidden="true"
         className="absolute inset-0 bg-foreground/30 backdrop-blur-[2px]"
         onClick={onClose}
       />
