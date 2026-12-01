@@ -64,15 +64,15 @@ export default function ContactPage() {
       </section>
 
       <p className="max-w-prose text-sm text-muted">
-        In the meantime, you can{" "}
-        <Link href="/about" className="text-foreground underline underline-offset-4">
-          read more about FORGELINE
+        Many answers are already on our{" "}
+        <Link href="/shipping" className="text-foreground underline underline-offset-4">
+          shipping
         </Link>{" "}
-        or{" "}
-        <Link href="/shop" className="text-foreground underline underline-offset-4">
-          preview the shop
-        </Link>
-        .
+        and{" "}
+        <Link href="/returns" className="text-foreground underline underline-offset-4">
+          returns
+        </Link>{" "}
+        pages.
       </p>
     </Container>
   );

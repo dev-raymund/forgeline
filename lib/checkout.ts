@@ -11,6 +11,7 @@
  */
 import { getProducts } from "./catalog";
 import { MAX_LINE_QUANTITY } from "./cart-limits";
+import { checkCustomer, type CustomerDetails } from "./address";
 import { isMarket, type Market } from "./markets";
 
 
@@ -111,28 +112,50 @@ export async function priceLines(input: unknown, market: Market) {
   return { lines, totalCents };
 }
 
+/** custom_id carries the market (for the capture check) and the contact email. */
+function customId(market: Market, customer: CustomerDetails): string {
+  return `${market}|${customer.email}${customer.phone ? `|${customer.phone}` : ""}`.slice(0, 127);
+}
+
+function parseCustomId(value: string | undefined): { market?: Market; email?: string } {
+  const [market, email] = (value ?? "").split("|");
+  return { market: isMarket(market) ? market : undefined, email: email || undefined };
+}
+
 /**
- * @param origin The site origin (for example https://forgeline.live), used for
- * PayPal's return and cancel pages when it uses a full-page redirect instead of
- * a popup.
+ * Creates a PayPal order for the cart, priced on the server, shipping to the
+ * address the shopper entered on our checkout. PayPal shows that address and
+ * doesn't let the buyer change it (SET_PROVIDED_ADDRESS).
+ *
+ * @param origin The site origin, used for PayPal's return and cancel pages when
+ * it uses a full-page redirect instead of a popup.
  */
 export async function createOrder(
   input: unknown,
   marketInput: unknown,
+  customerInput: unknown,
   origin: string,
 ): Promise<string> {
   if (!isMarket(marketInput)) throw new CheckoutError("Choose where to ship your order.", 400);
   const market = marketInput;
+  const { details: customer, errors } = checkCustomer(customerInput, market);
+  if (Object.keys(errors).length > 0) {
+    throw new CheckoutError("Please check your delivery details and try again.", 400);
+  }
   const { lines, totalCents } = await priceLines(input, market);
+  const [givenName, ...rest] = customer.fullName.split(" ");
   const order = await paypal<{ id: string }>("/v2/checkout/orders", {
     method: "POST",
     body: JSON.stringify({
       intent: "CAPTURE",
+      payer: {
+        email_address: customer.email,
+        name: { given_name: givenName, surname: rest.join(" ") || givenName },
+      },
       purchase_units: [
         {
           description: "FORGELINE order",
-          // The market whose prices were charged; capture checks the address matches.
-          custom_id: market,
+          custom_id: customId(market, customer),
           amount: {
             currency_code: "USD",
             value: toValue(totalCents),
@@ -145,31 +168,69 @@ export async function createOrder(
             unit_amount: { currency_code: "USD", value: toValue(l.unitCents) },
             category: "PHYSICAL_GOODS",
           })),
-        },
-      ],
-      payment_source: {
-        paypal: {
-          experience_context: {
-            brand_name: "FORGELINE",
-            shipping_preference: "GET_FROM_FILE",
-            user_action: "PAY_NOW",
-            return_url: `${origin}/cart?paypal=return`,
-            cancel_url: `${origin}/cart?paypal=cancel`,
+          shipping: {
+            type: "SHIPPING",
+            name: { full_name: customer.fullName },
+            address: {
+              address_line_1: customer.line1,
+              ...(customer.line2 ? { address_line_2: customer.line2 } : {}),
+              admin_area_2: customer.city,
+              admin_area_1: customer.state,
+              postal_code: customer.postcode,
+              country_code: market,
+            },
           },
         },
+      ],
+      application_context: {
+        brand_name: "FORGELINE",
+        shipping_preference: "SET_PROVIDED_ADDRESS",
+        user_action: "PAY_NOW",
+        return_url: `${origin}/checkout?paypal=return`,
+        cancel_url: `${origin}/checkout?paypal=cancel`,
       },
     }),
   });
   return order.id;
 }
 
+interface PayPalMoney {
+  currency_code: string;
+  value: string;
+}
+
 interface PayPalOrder {
   id: string;
   status: string;
+  payer?: { email_address?: string };
   purchase_units?: {
     custom_id?: string;
-    shipping?: { address?: { country_code?: string } };
+    amount?: PayPalMoney;
+    items?: { name: string; quantity: string; unit_amount: PayPalMoney }[];
+    shipping?: {
+      name?: { full_name?: string };
+      address?: {
+        country_code?: string;
+        address_line_1?: string;
+        address_line_2?: string;
+        admin_area_2?: string;
+        admin_area_1?: string;
+        postal_code?: string;
+      };
+    };
   }[];
+}
+
+/** What the confirmation page shows. Contains no card or full address data. */
+export interface OrderSummary {
+  orderId: string;
+  market: Market;
+  total: PayPalMoney;
+  items: { name: string; quantity: number; unitPrice: PayPalMoney }[];
+  shipToName?: string;
+  /** Delivery address lines, as entered at checkout. */
+  shipToAddress?: string[];
+  email?: string;
 }
 
 /**
@@ -185,7 +246,7 @@ export async function captureOrder(orderId: unknown) {
     throw new CheckoutError("The payment hasn't been approved yet. You have not been charged.", 409);
   }
   const unit = order.purchase_units?.[0];
-  const market = unit?.custom_id;
+  const { market, email: contactEmail } = parseCustomId(unit?.custom_id);
   const country = unit?.shipping?.address?.country_code;
   if (!isMarket(market) || country !== market) {
     const names: Record<Market, string> = { US: "the United States", AU: "Australia" };
@@ -203,5 +264,28 @@ export async function captureOrder(orderId: unknown) {
   if (captured.status !== "COMPLETED") {
     throw new CheckoutError("The payment was not completed. You have not been charged.", 402);
   }
-  return { orderId: captured.id };
+  const summary: OrderSummary = {
+    orderId: captured.id,
+    market,
+    total: unit?.amount ?? { currency_code: "USD", value: "" },
+    items: (unit?.items ?? []).map((item) => ({
+      name: item.name,
+      quantity: Number(item.quantity),
+      unitPrice: item.unit_amount,
+    })),
+    shipToName: unit?.shipping?.name?.full_name,
+    shipToAddress: [
+      unit?.shipping?.address?.address_line_1,
+      unit?.shipping?.address?.address_line_2,
+      [
+        unit?.shipping?.address?.admin_area_2,
+        unit?.shipping?.address?.admin_area_1,
+        unit?.shipping?.address?.postal_code,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    ].filter((line): line is string => Boolean(line)),
+    email: contactEmail ?? order.payer?.email_address,
+  };
+  return summary;
 }

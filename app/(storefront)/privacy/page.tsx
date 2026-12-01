@@ -14,19 +14,24 @@ export default function PrivacyPage() {
       eyebrow="Privacy"
       title="Privacy policy"
       description="What we collect, why we need it, and who we share it with."
-      updated="27 November 2026"
+      updated="28 November 2026"
       sections={[
         {
           id: "collect",
           title: "What we collect",
           body: (
             <>
-              <p>When you place an order, PayPal passes us:</p>
+              <p>When you check out, you give us:</p>
               <ul>
-                <li>your name and email address;</li>
-                <li>your shipping address;</li>
-                <li>what you bought and what you paid.</li>
+                <li>your email address, and your phone number if you choose to add it;</li>
+                <li>the recipient&apos;s name and delivery address;</li>
+                <li>what you&apos;re buying.</li>
               </ul>
+              <p>
+                We pass these to PayPal to take your payment, and PayPal confirms what you paid. If you
+                tick &quot;Remember these details&quot;, they&apos;re saved in your own browser so you
+                don&apos;t have to type them again; untick it to remove them.
+              </p>
               <p>
                 We never see or store your card or bank details. PayPal handles the payment itself.
               </p>
