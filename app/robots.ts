@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
  *   read the noindex directives (a robots.txt block would hide them), and no
  *   sitemap is advertised.
  * - Production with indexing enabled: crawling allowed and sitemap advertised.
+ * The private owner pages under /admin are always disallowed (and noindex).
  */
 export default function robots(): MetadataRoute.Robots {
   if (!isProductionDeployment()) {
@@ -15,11 +16,11 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   if (!isIndexingEnabled()) {
-    return { rules: { userAgent: "*", allow: "/" } };
+    return { rules: { userAgent: "*", allow: "/", disallow: "/admin" } };
   }
 
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: { userAgent: "*", allow: "/", disallow: "/admin" },
     sitemap: new URL("/sitemap.xml", site.url).toString(),
   };
 }

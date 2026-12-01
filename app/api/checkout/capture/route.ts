@@ -1,4 +1,5 @@
 import { CheckoutError, captureOrder, isCheckoutEnabled } from "@/lib/checkout";
+import { saveOrder } from "@/lib/orders";
 
 export async function POST(request: Request) {
   if (!isCheckoutEnabled()) {
@@ -6,8 +7,11 @@ export async function POST(request: Request) {
   }
   try {
     const body = (await request.json()) as { orderId?: unknown };
-    const result = await captureOrder(body.orderId);
-    return Response.json(result);
+    const { summary, record } = await captureOrder(body.orderId);
+    // The payment is complete. Saving never throws, so a storage problem is
+    // logged and the buyer still gets their confirmation.
+    await saveOrder(record);
+    return Response.json(summary);
   } catch (error) {
     const status = error instanceof CheckoutError ? error.status : 500;
     const message =

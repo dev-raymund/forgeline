@@ -22,7 +22,12 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    if (isIndexingEnabled()) return [];
+    // The owner's private pages are never indexed.
+    const admin = {
+      source: "/admin/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    };
+    if (isIndexingEnabled()) return [admin];
     // Global backstop while indexing is disabled: an HTTP header that page
     // metadata cannot override. See lib/seo.ts.
     return [
@@ -30,6 +35,7 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      admin,
     ];
   },
   turbopack: {

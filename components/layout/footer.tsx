@@ -68,6 +68,11 @@ export async function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/track" className={linkClass}>
+                Track my order
+              </Link>
+            </li>
+            <li>
               <Link href="/collections" className={linkClass}>
                 Collections
               </Link>

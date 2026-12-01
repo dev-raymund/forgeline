@@ -7,5 +7,14 @@
   "workers_dev": true,
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" }
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Sandbox orders only; separate from the live orders database.
+  "d1_databases": [
+    {
+      "binding": "ORDERS_DB",
+      "database_name": "forgeline-orders-preview",
+      "database_id": "f5e47934-4a73-48bb-9473-dc94bdb631f7",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

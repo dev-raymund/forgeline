@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       eyebrow="Privacy"
       title="Privacy policy"
       description="What we collect, why we need it, and who we share it with."
-      updated="28 November 2026"
+      updated="1 December 2026"
       sections={[
         {
           id: "collect",
@@ -31,6 +31,11 @@ export default function PrivacyPage() {
                 We pass these to PayPal to take your payment, and PayPal confirms what you paid. If you
                 tick &quot;Remember these details&quot;, they&apos;re saved in your own browser so you
                 don&apos;t have to type them again; untick it to remove them.
+              </p>
+              <p>
+                When your payment is complete, we store your order details (your name, email,
+                delivery address and the items you bought) so we can fulfil your order, show its
+                progress on our order tracking page and help with any questions about it.
               </p>
               <p>
                 We never see or store your card or bank details. PayPal handles the payment itself.
