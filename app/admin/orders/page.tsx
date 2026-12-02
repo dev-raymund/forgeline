@@ -42,7 +42,7 @@ export default async function AdminOrdersPage() {
   if (!isAdminConfigured()) {
     return (
       <Shell>
-        <h1 className="text-title font-light">Orders</h1>
+        <h1 className="text-title font-extrabold">Orders</h1>
         <p className="mt-4 max-w-prose text-sm text-muted">
           The orders page isn&apos;t configured: no admin token is set for this site, so access is
           denied.
@@ -54,7 +54,7 @@ export default async function AdminOrdersPage() {
   if (!(await isAdminSession())) {
     return (
       <Shell>
-        <h1 className="text-title font-light">Orders</h1>
+        <h1 className="text-title font-extrabold">Orders</h1>
         <p className="mt-2 text-sm text-muted">Sign in with the admin token.</p>
         <LoginForm />
       </Shell>
@@ -74,7 +74,7 @@ export default async function AdminOrdersPage() {
     <Shell>
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
-          <h1 className="text-title font-light">Orders</h1>
+          <h1 className="text-title font-extrabold">Orders</h1>
           <p className="mt-1 text-sm text-muted">
             Newest first{orders ? ` · ${orders.length} shown` : ""}. Times in UTC.
           </p>

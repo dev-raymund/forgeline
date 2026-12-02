@@ -1,96 +1,109 @@
 @import "tailwindcss";
 
 /*
- * FORGELINE design tokens: cool grey, near-black ink, orange accent
+ * FORGELINE design tokens (December 2026 revamp)
  * ------------------------------------------------------------------------
- * Visual direction adapted from the owner's portfolio: a cool grey page,
- * light-weight Urbanist headlines, pill buttons and soft gradient tiles.
- * FORGELINE's orange stays as a small accent so the store keeps its own mark.
+ * Crisp, bright, product-first retail. A warm off-white page, white "stage"
+ * tiles for product photos, near-black ink and one "forge orange" reserved
+ * for primary actions, price emphasis and the cart badge. Trust green marks
+ * ticks and shipping signals. Manrope for headings, Inter for body and UI.
+ *
  * Tokens are declared with Tailwind CSS v4 `@theme`, which exposes each one
  * as a CSS custom property and generates matching utilities
  * (e.g. --color-muted -> text-muted, --container-content -> max-w-content).
- * The default Tailwind palette and radius scale are reset so components can
- * only use the brand values below. Light theme only.
+ * The default palette and radius scale are reset so components can only use
+ * the values below. Light theme only.
  *
  * Contrast notes (WCAG 2.2):
- * - ink on grey 12.4:1, muted on grey 6.0:1 (5.3:1 on sunken)
- * - accent-ink on grey 4.7:1, on surface 5.5:1 (not for text on sunken)
- * - white on accent-fill 4.7:1 (orange buttons); the brighter brand orange
- *   is for dots and marks only (white on it is 3.8:1)
- * - line-strong on grey 3.1:1 (interactive borders)
+ * - ink on page 17.6:1, muted on page 6.2:1 (5.6:1 on sunken)
+ * - accent-ink on white 5.2:1 (small orange text, errors)
+ * - success on white 5.6:1
+ * - white on forge orange 3.4:1: passes for the large, bold button labels it
+ *   is used with (buttons use semibold 16px+); never use it for small text
+ * - line-strong on page 3.1:1 (interactive borders)
  */
 
 @theme {
-  /* Brand palette. "cream" and "charcoal" keep their names as the light and
-     dark poles of the palette; their values are now cool, not warm. */
   --color-*: initial;
-  --color-charcoal: #141519;
-  --color-cream: #e8e9ed;
+
+  /* Core palette */
+  --color-page: #fafaf8;
+  --color-stage: #ffffff;
+  --color-ink: #14161a;
   --color-white: #ffffff;
-  --color-orange: #d85b36;
-  --color-stone: #a0a5b0;
+  --color-forge: #f05a1a;
+  --color-forge-hover: #d94a0e;
+  --color-trust: #1e7a4c;
+
+  /* Legacy names kept so older markup resolves to the new palette. */
+  --color-charcoal: var(--color-ink);
+  --color-cream: #ffffff;
+  --color-orange: var(--color-forge);
+  --color-stone: #a3a8b2;
 
   /* Semantic: light surfaces */
-  --color-background: #d2d5dc;
-  --color-foreground: var(--color-charcoal);
-  --color-surface: #e4e6ea; /* Raised bands, cards, panels. */
-  --color-sunken: #c5c9d1; /* Image wells, placeholders, skeletons. */
-  --color-muted: #474b54; /* Secondary text on grey, surface or sunken. */
-  --color-line: rgb(20 21 25 / 0.14); /* Default borders and dividers. */
-  --color-line-strong: #6e737d; /* Interactive borders. */
-  --color-ghost: rgb(20 21 25 / 0.16); /* Outlined background words. */
+  --color-background: var(--color-page);
+  --color-foreground: var(--color-ink);
+  --color-surface: var(--color-stage); /* Cards, panels, photo stages. */
+  --color-sunken: #f1f0ec; /* Wells, placeholders, skeletons, bands. */
+  --color-muted: #5a606b; /* Secondary text. */
+  --color-line: #e4e2dd; /* Default borders and dividers. */
+  --color-line-strong: #8c9099; /* Interactive borders (3:1). */
 
-  /* Semantic: accent (use sparingly) */
-  --color-accent: var(--color-orange); /* Fills, markers, large text. */
-  --color-accent-ink: #9c3a20; /* Small accent text on grey or surface. */
-  --color-accent-fill: #c44d2c; /* Button fills with white text (4.7:1). */
-  --color-accent-fill-hover: #b5462a;
+  /* Semantic: accent (primary actions, price emphasis, cart badge only) */
+  --color-accent: var(--color-forge);
+  --color-accent-ink: #b8400b; /* Small orange text (errors, notices). */
+  --color-accent-fill: var(--color-forge);
+  --color-accent-fill-hover: var(--color-forge-hover);
+  --color-success: var(--color-trust);
 
   /* Semantic: inverse (ink) surfaces */
-  --color-inverse: var(--color-charcoal);
-  --color-on-inverse: var(--color-cream);
-  --color-on-inverse-muted: var(--color-stone);
-  --color-line-inverse: rgb(232 233 237 / 0.14);
+  --color-inverse: var(--color-ink);
+  --color-on-inverse: #f4f4f2;
+  --color-on-inverse-muted: #aeb3bc;
+  --color-line-inverse: rgb(244 244 242 / 0.14);
 
-  /* Typography scale additions (Tailwind's text-xs…text-6xl remain) */
-  --text-display: clamp(2.5rem, 0.9rem + 7vw, 6.5rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.035em;
-  --text-headline: clamp(2rem, 1.2rem + 3vw, 3.5rem);
-  --text-headline--line-height: 1.08;
-  --text-headline--letter-spacing: -0.03em;
-  --text-giant: clamp(6rem, 20vw, 18rem);
-  --text-giant--line-height: 1;
-  --text-giant--letter-spacing: -0.045em;
-  --text-title: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
-  --text-title--line-height: 1.1;
+  /* Type scale additions (Tailwind's text-xs…text-6xl remain) */
+  --text-display: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-headline: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  --text-headline--line-height: 1.12;
+  --text-headline--letter-spacing: -0.025em;
+  --text-title: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.02em;
-  --text-eyebrow: 0.6875rem;
+  --text-eyebrow: 0.75rem;
   --text-eyebrow--line-height: 1rem;
-  --text-eyebrow--letter-spacing: 0.14em;
+  --text-eyebrow--letter-spacing: 0.08em;
   --tracking-brand: 0.16em;
   --tracking-label: 0.08em;
 
   /* Content width (reading width uses Tailwind's built-in max-w-prose: 65ch) */
-  --container-content: 90rem;
+  --container-content: 80rem;
 
-  /* Border radius: soft tiles, pill controls */
+  /* Border radius: 12px tiles and cards, pill buttons */
   --radius-*: initial;
   --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
   --radius-full: 9999px;
+
+  /* The one shadow: product cards on hover. */
+  --shadow-card: 0 10px 30px -12px rgb(20 22 26 / 0.18);
 
   /* Transitions */
   --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --default-transition-duration: 300ms;
+  --default-transition-duration: 200ms;
   --default-transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* Tokens that reference runtime variables (next/font, responsive spacing). */
 @theme inline {
-  --font-sans: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Spacing: responsive page gutter and vertical section rhythm. */
   --spacing-gutter: var(--layout-gutter);
@@ -99,20 +112,20 @@
 
 :root {
   --layout-gutter: 1rem;
-  --layout-section: 3.5rem;
+  --layout-section: 3rem;
 }
 
 @media (width >= 48rem) {
   :root {
     --layout-gutter: 2rem;
-    --layout-section: 5rem;
+    --layout-section: 4.5rem;
   }
 }
 
 @media (width >= 80rem) {
   :root {
-    --layout-gutter: 3rem;
-    --layout-section: 6.5rem;
+    --layout-gutter: 2.5rem;
+    --layout-section: 5.5rem;
   }
 }
 
@@ -127,23 +140,23 @@
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
     /* Keep in-page targets (e.g. the skip link) clear of the sticky header. */
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    /* Ghost words run off the right edge; clip (not hidden) keeps sticky working. */
     overflow-x: clip;
   }
 
   h1,
   h2,
   h3 {
+    font-family: var(--font-heading);
     text-wrap: balance;
   }
 
@@ -152,23 +165,23 @@
   }
 
   ::selection {
-    background-color: var(--color-charcoal);
-    color: var(--color-cream);
+    background-color: var(--color-ink);
+    color: var(--color-white);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-charcoal);
-    outline-offset: 4px;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
   }
 
   .bg-inverse :focus-visible {
-    outline-color: var(--color-cream);
+    outline-color: var(--color-on-inverse);
   }
 }
 
-/* Soft gradient tile used for image wells and placeholders (portfolio mosaic). */
+/* Flat placeholder tile used when a photo is missing. */
 @utility bg-tile {
-  background-image: linear-gradient(165deg, #eef0f3 0%, #c8ccd5 58%, #a6acb9 100%);
+  background-color: var(--color-sunken);
 }
 
 @media (prefers-reduced-motion: reduce) {

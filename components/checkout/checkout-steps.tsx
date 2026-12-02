@@ -23,7 +23,7 @@ export function CheckoutSteps({ current }: { current: (typeof STEPS)[number] }) 
               <span
                 className={cn(
                   "inline-flex size-6 items-center justify-center rounded-full border text-xs tabular-nums",
-                  done && "border-foreground bg-foreground text-cream",
+                  done && "border-foreground bg-foreground text-white",
                   active && "border-foreground text-foreground",
                   !done && !active && "border-line-strong",
                 )}

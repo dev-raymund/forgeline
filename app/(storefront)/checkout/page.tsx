@@ -17,8 +17,8 @@ export default async function CheckoutPage() {
 
   return (
     <Container className="pb-section">
-      <div className="flex flex-col gap-5 border-b border-line pb-8 pt-10 md:flex-row md:items-end md:justify-between md:pt-14">
-        <h1 className="text-headline font-light">Checkout</h1>
+      <div className="flex flex-col gap-4 border-b border-line pb-6 pt-8 md:flex-row md:items-end md:justify-between md:pt-12">
+        <h1 className="text-headline font-extrabold">Checkout</h1>
         <CheckoutSteps current="Payment" />
       </div>
       <CheckoutView

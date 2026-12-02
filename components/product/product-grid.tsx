@@ -2,13 +2,16 @@ import { getCollections } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import type { Product } from "@/lib/types";
 import { ProductCard } from "./product-card";
+import { productGridClass } from "./product-grid-class";
 
 export async function ProductGrid({
   products,
   className,
+  showCollection = true,
 }: {
   products: readonly Product[];
   className?: string;
+  showCollection?: boolean;
 }) {
   if (products.length === 0) {
     return (
@@ -22,18 +25,12 @@ export async function ProductGrid({
   const names = new Map(collections.map((c) => [c.slug, c.name]));
 
   return (
-    <ul
-      role="list"
-      className={cn(
-        "grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-y-12",
-        className,
-      )}
-    >
+    <ul role="list" className={cn(productGridClass, className)}>
       {products.map((product) => (
-        <li key={product.id} data-reveal>
+        <li key={product.id}>
           <ProductCard
             product={product}
-            collectionName={names.get(product.category) ?? ""}
+            collectionName={showCollection ? names.get(product.category) : undefined}
           />
         </li>
       ))}

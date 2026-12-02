@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
+import { LockIcon } from "@/components/ui/icons";
 import { Wordmark } from "@/components/ui/wordmark";
 import { getCollections } from "@/lib/catalog";
-import { companyLinks, site } from "@/lib/site";
+import { site, type NavLink } from "@/lib/site";
 
 /**
  * Inlined at build time from next.config.ts. Reading the clock during render
@@ -12,88 +13,82 @@ import { companyLinks, site } from "@/lib/site";
 const copyrightYear = process.env.FORGELINE_BUILD_YEAR;
 
 const linkClass =
-  "text-sm text-on-inverse transition-colors hover:text-accent";
-const headingClass = "text-sm font-medium text-on-inverse-muted";
+  "inline-flex min-h-9 items-center text-sm text-on-inverse transition-colors hover:text-white hover:underline hover:underline-offset-4";
+const headingClass = "text-eyebrow font-semibold uppercase text-on-inverse-muted";
+
+const helpLinks: readonly NavLink[] = [
+  { href: "/shipping", label: "Shipping" },
+  { href: "/returns", label: "Returns" },
+  { href: "/track", label: "Track my order" },
+  { href: "/contact", label: "Contact" },
+];
+
+const companyLinks: readonly NavLink[] = [
+  { href: "/about", label: "About" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+];
+
+function Column({ id, title, links }: { id: string; title: string; links: readonly NavLink[] }) {
+  return (
+    <nav aria-labelledby={id}>
+      <h2 id={id} className={headingClass}>
+        {title}
+      </h2>
+      <ul className="mt-3 space-y-1">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link href={link.href} className={linkClass}>
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 export async function Footer() {
   const collections = await getCollections();
+  const shopLinks: NavLink[] = [
+    { href: "/shop", label: "Shop all" },
+    ...collections.map((c) => ({ href: `/collections/${c.slug}`, label: c.name })),
+  ];
 
   return (
     <footer className="mt-auto bg-inverse text-on-inverse">
-      <Container className="grid gap-12 pb-12 pt-14 md:grid-cols-12 md:gap-8 md:pb-16 md:pt-20">
-        <div className="md:col-span-6 lg:col-span-8">
-          <Link href="/" aria-label="Forgeline home" className="inline-block text-lg">
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 pb-10 pt-12 md:grid-cols-4 md:pb-12 md:pt-16">
+        <div className="col-span-2 md:col-span-1">
+          <Link href="/" aria-label="Forgeline home" className="inline-block text-base">
             <Wordmark tone="light" />
           </Link>
-          <p className="mt-8 text-title font-normal">{site.tagline}</p>
-          <p className="mt-2 max-w-sm text-sm text-on-inverse-muted">
-            {site.message} Curated essentials across gear, home, tech, active
-            and tools.
+          <p className="mt-4 max-w-xs text-sm text-on-inverse-muted">
+            Everyday essentials with free tracked shipping to the United States and Australia.
           </p>
+          {site.contactEmail && (
+            <p className="mt-4 text-sm">
+              <a
+                href={`mailto:${site.contactEmail}`}
+                className="font-semibold text-on-inverse underline underline-offset-4 hover:text-white"
+              >
+                {site.contactEmail}
+              </a>
+            </p>
+          )}
         </div>
-
-        <nav aria-labelledby="footer-shop" className="md:col-span-3 lg:col-span-2">
-          <h2 id="footer-shop" className={headingClass}>
-            Shop
-          </h2>
-          <ul className="mt-5 space-y-3">
-            <li>
-              <Link href="/shop" className={`${linkClass} font-semibold`}>
-                Shop all
-              </Link>
-            </li>
-            {collections.map((collection) => (
-              <li key={collection.slug}>
-                <Link
-                  href={`/collections/${collection.slug}`}
-                  className={linkClass}
-                >
-                  {collection.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-labelledby="footer-company" className="md:col-span-3 lg:col-span-2">
-          <h2 id="footer-company" className={headingClass}>
-            Company
-          </h2>
-          <ul className="mt-5 space-y-3">
-            {companyLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className={linkClass}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/track" className={linkClass}>
-                Track my order
-              </Link>
-            </li>
-            <li>
-              <Link href="/collections" className={linkClass}>
-                Collections
-              </Link>
-            </li>
-            <li>
-              <Link href="/cart" className={linkClass}>
-                Cart
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        <Column id="footer-shop" title="Shop" links={shopLinks} />
+        <Column id="footer-help" title="Help" links={helpLinks} />
+        <Column id="footer-company" title="Company" links={companyLinks} />
       </Container>
 
       <Container className="flex flex-col gap-3 border-t border-line-inverse py-6 text-xs text-on-inverse-muted md:flex-row md:items-center md:justify-between">
+        <p className="flex items-center gap-2">
+          <LockIcon className="size-4 text-on-inverse" />
+          Secure checkout with PayPal — pay with PayPal or card
+        </p>
         <p>
           © {copyrightYear ? `${copyrightYear} ` : ""}
-          {site.name}. All rights reserved.
-        </p>
-        <p className="flex items-center gap-2">
-          <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />
-          Secure checkout with PayPal. Questions? hello@forgeline.live
+          {site.name}. All rights reserved. Prices in USD.
         </p>
       </Container>
     </footer>

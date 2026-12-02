@@ -76,32 +76,70 @@ export async function getProductCounts(): Promise<
   return counts;
 }
 
-/** A mix of products across collections, taken in round-robin order. */
+/**
+ * Products in "Featured" order: those with a `featured` rank first (1, 2, …),
+ * then the rest in catalog order. Display only; not a sales ranking.
+ */
+export function sortByFeatured<T extends Pick<Product, "featured">>(
+  products: readonly T[],
+): T[] {
+  return products
+    .map((product, index) => ({ product, index }))
+    .sort(
+      (a, b) =>
+        (a.product.featured ?? Infinity) - (b.product.featured ?? Infinity) ||
+        a.index - b.index,
+    )
+    .map(({ product }) => product);
+}
+
+/** The home page's "Popular picks": products with a `featured` rank, in order. */
 export async function getFeaturedProducts(
   limit: number,
 ): Promise<readonly Product[]> {
-  const groups = await Promise.all(
-    demoCollections.map((collection) =>
-      getProducts({ category: collection.slug }),
-    ),
-  );
-  const featured: Product[] = [];
-  for (let index = 0; featured.length < limit; index += 1) {
-    const round = groups
-      .map((group) => group[index])
-      .filter((product): product is Product => product !== undefined);
-    if (round.length === 0) break;
-    featured.push(...round);
-  }
-  return featured.slice(0, limit);
+  return sortByFeatured(
+    (await getProducts()).filter((product) => product.featured !== undefined),
+  ).slice(0, limit);
 }
 
+/**
+ * "You may also like": the same collection first, then featured products
+ * from other collections, never the excluded products themselves.
+ */
 export async function getRelatedProducts(
   product: Product,
   limit: number,
 ): Promise<readonly Product[]> {
-  const sameCollection = await getProducts({ category: product.category });
-  return sameCollection.filter((item) => item.id !== product.id).slice(0, limit);
+  return getRecommendedProducts([product.id], limit, product.category);
+}
+
+export async function getRecommendedProducts(
+  excludeIds: readonly string[],
+  limit: number,
+  preferCategory?: CollectionSlug,
+): Promise<readonly Product[]> {
+  const all = sortByFeatured(await getProducts()).filter(
+    (item) => !excludeIds.includes(item.id),
+  );
+  const same = preferCategory
+    ? all.filter((item) => item.category === preferCategory)
+    : [];
+  const others = all.filter((item) => !same.includes(item));
+  return [...same, ...others].slice(0, limit);
+}
+
+/**
+ * A representative photo for each collection: its first product in
+ * "Featured" order. Used for collection tiles instead of staged scenes.
+ */
+export async function getCollectionCovers(): Promise<
+  Readonly<Partial<Record<CollectionSlug, Product>>>
+> {
+  const covers: Partial<Record<CollectionSlug, Product>> = {};
+  for (const product of sortByFeatured(await getProducts())) {
+    covers[product.category] ??= product;
+  }
+  return covers;
 }
 
 export async function getProductSlugs(): Promise<readonly string[]> {

@@ -1,22 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Urbanist } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import { robotsDirectives } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Variable font: all weights (300 light headlines to 700) from one file.
-const urbanist = Urbanist({
-  variable: "--font-urbanist",
+// Body and UI text. Variable font: every weight from one file.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-// Used only for small technical labels, so it is not preloaded.
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Headings (600–800, tight tracking). Variable font.
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -48,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#d2d5dc",
+  themeColor: "#fafaf8",
   colorScheme: "light",
 };
 
@@ -56,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${urbanist.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

@@ -16,13 +16,11 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header className={cn("border-b border-line pb-8 pt-8 md:pb-12 md:pt-14", className)}>
-      {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
-      <h1 className="text-headline font-light">{title}</h1>
+    <header className={cn("border-b border-line pb-6 pt-8 md:pb-8 md:pt-12", className)}>
+      {eyebrow && <Eyebrow className="mb-3">{eyebrow}</Eyebrow>}
+      <h1 className="text-headline font-extrabold">{title}</h1>
       {description && (
-        <p className="mt-4 max-w-prose text-base text-muted md:mt-5 md:text-lg">
-          {description}
-        </p>
+        <p className="mt-3 max-w-prose text-base text-muted md:text-lg">{description}</p>
       )}
       {children}
     </header>

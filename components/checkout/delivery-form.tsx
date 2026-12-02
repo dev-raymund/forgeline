@@ -11,6 +11,7 @@ import {
 } from "@/lib/address";
 import type { Market } from "@/lib/markets";
 import { cn } from "@/lib/cn";
+import { Select } from "@/components/ui/select";
 
 type Field = Exclude<keyof CustomerDetails, "country">;
 type Values = Record<Field, string>;
@@ -38,7 +39,7 @@ function loadSaved(): Values | null {
 }
 
 const inputClass =
-  "mt-1.5 block h-12 w-full rounded-md border bg-background px-3.5 text-[0.9375rem] transition-colors placeholder:text-line-strong focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground";
+  "mt-1.5 block h-12 w-full rounded-md border bg-surface px-3.5 text-base transition-colors placeholder:text-line-strong focus-visible:border-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground";
 
 /**
  * Contact and delivery address. Reports valid, normalised details (or null
@@ -159,7 +160,7 @@ export function DeliveryForm({
             <label htmlFor={stateId} className="text-sm font-medium">
               {REGION_LABEL[market]}
             </label>
-            <select
+            <Select
               id={stateId}
               name="state"
               autoComplete="shipping address-level1"
@@ -168,7 +169,8 @@ export function DeliveryForm({
               onBlur={blur("state")}
               aria-invalid={stateError ? true : undefined}
               aria-describedby={stateError ? `${stateId}-error` : undefined}
-              className={cn(inputClass, stateError ? "border-accent-ink" : "border-line-strong")}
+              wrapperClassName="mt-1.5 flex w-full"
+              className={stateError ? "border-accent-ink" : "border-line-strong"}
             >
               <option value="">Select…</option>
               {regions.map((region) => (
@@ -176,7 +178,7 @@ export function DeliveryForm({
                   {region.name}
                 </option>
               ))}
-            </select>
+            </Select>
             {stateError && (
               <p id={`${stateId}-error`} className="mt-1.5 text-sm text-accent-ink">
                 {stateError}

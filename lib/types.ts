@@ -88,6 +88,11 @@ export interface Product {
   readonly variants?: readonly ProductVariant[];
   readonly specifications?: readonly ProductSpecification[];
   readonly status: PublicationStatus;
+  /**
+   * Display only: position in "Popular picks" and the default "Featured"
+   * sort (1 comes first). A merchandising choice, never a sales ranking.
+   */
+  readonly featured?: number;
   /** True for placeholder catalog entries used before sourcing is complete. */
   readonly isDemo: boolean;
 }

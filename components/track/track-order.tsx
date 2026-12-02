@@ -253,7 +253,7 @@ function OrderProgress({
                   className={cn(
                     "relative inline-flex size-6 shrink-0 items-center justify-center rounded-full",
                     done
-                      ? "bg-foreground text-cream"
+                      ? "bg-foreground text-white"
                       : "border border-line-strong bg-background text-xs tabular-nums text-muted",
                   )}
                 >

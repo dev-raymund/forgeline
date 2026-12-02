@@ -1,88 +1,82 @@
 import Link from "next/link";
+import { MarketPrice } from "@/components/product/market-price";
+import { ProductMedia } from "@/components/product/product-media";
 import { Arrow, ButtonLink } from "@/components/ui/button";
+import { CheckIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/eyebrow";
-import { MediaFrame } from "@/components/ui/media-frame";
-import { HeroMosaic } from "./hero-mosaic";
-import type { Collection } from "@/lib/types";
-import { heroImage } from "@/lib/media";
+import { DAMAGE_CLAIM_DAYS } from "@/lib/policy";
+import type { Product } from "@/lib/types";
 
 /**
- * Editorial hero: oversized headline with copy and actions, then a wide
- * lifestyle photograph. The image is the LCP element, so it is preloaded.
+ * Home hero: value proposition and actions beside a 2×2 collage of real
+ * product photos on white stages (each links to its product).
  */
-export function Hero({ collections }: { collections: readonly Collection[] }) {
+export function Hero({ products }: { products: readonly Product[] }) {
   return (
-    <section aria-labelledby="hero-title">
-      <Container className="pb-6 pt-8 md:pb-10 md:pt-12 lg:pt-14">
-        <div className="grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <div className="lg:col-span-8">
-            <Eyebrow className="mb-5 md:mb-7">Premium urban utility</Eyebrow>
-            <h1 id="hero-title" data-hero-title className="text-display font-light">
-              Better finds.
-              <br />
-              Everyday use<span className="text-accent">.</span>
-            </h1>
+    <section aria-labelledby="hero-title" className="border-b border-line">
+      <Container className="grid items-center gap-8 py-8 md:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-14 lg:py-16">
+        <div>
+          <h1 id="hero-title" className="text-display font-extrabold">
+            Everyday essentials, shipped free to the US &amp; Australia
+          </h1>
+          <p className="mt-4 max-w-xl text-base text-muted md:text-lg">
+            Practical finds for travel, home, desk and training. Prices are in USD with tracked
+            shipping included, and checkout is secured by PayPal.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="#popular-picks" variant="accent" size="lg" className="font-bold">
+              Shop popular picks
+              <Arrow />
+            </ButtonLink>
+            <ButtonLink href="/shop" variant="secondary" size="lg">
+              Browse all
+            </ButtonLink>
           </div>
-          <div className="lg:col-span-4 lg:pb-2">
-            <p className="max-w-md text-base text-muted md:text-lg">
-              Practical essentials for your home, work, travel and everything
-              in between.
-            </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-              <ButtonLink href="/shop" variant="accent" size="lg">
-                Shop now
-                <Arrow />
-              </ButtonLink>
-              <ButtonLink href="/about" variant="secondary" size="lg">
-                Discover Forgeline
-              </ButtonLink>
-            </div>
-          </div>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+            <li className="flex items-center gap-1.5">
+              <CheckIcon className="size-4 text-success" />
+              Free tracked shipping
+            </li>
+            <li className="flex items-center gap-1.5">
+              <CheckIcon className="size-4 text-success" />
+              {DAMAGE_CLAIM_DAYS}-day damage cover
+            </li>
+            <li className="flex items-center gap-1.5">
+              <CheckIcon className="size-4 text-success" />
+              PayPal or card
+            </li>
+          </ul>
         </div>
-      </Container>
 
-      <Container className="pb-8 md:pb-12">
-        <div className="relative">
-          {/*
-            2:1 master. Phones crop to 4:3 and tablets to 16:10; the focal
-            point keeps the backpack, bottle, mug and notebook in frame.
-          */}
-          {heroImage && (
-            <div className="hidden lg:block">
-              <HeroMosaic
-                image={heroImage}
-                sizes="(min-width: 90rem) 1344px, 100vw"
-                preload
-              />
-            </div>
-          )}
-          <MediaFrame
-            image={heroImage}
-            alt="Everyday essentials arranged in a sunlit urban interior"
-            sizes="(min-width: 90rem) 1344px, 100vw"
-            imageClassName="object-[34%_50%] sm:object-[40%_50%]"
-            className="aspect-[4/3] rounded-lg sm:aspect-[16/10] lg:hidden"
-          />
-          <nav
-            aria-label="Shop by collection"
-            className="mt-3 sm:absolute sm:bottom-4 sm:left-4 sm:mt-0 lg:bottom-[9%] lg:left-[1.5%] lg:z-10"
-          >
-            <ul className="flex flex-wrap gap-1.5">
-              {collections.map((collection) => (
-                <li key={collection.slug}>
-                  <Link
-                    href={`/collections/${collection.slug}`}
-                    className="group inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-sm font-semibold transition-colors hover:border-foreground hover:bg-foreground hover:text-background sm:h-9 sm:border-transparent sm:bg-background/92 sm:backdrop-blur-sm"
-                  >
-                    {collection.name}
-                    <Arrow className="size-3 opacity-60 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
+        <ul role="list" className="grid grid-cols-2 gap-3 sm:gap-4">
+          {products.slice(0, 4).map((product, index) => (
+            <li key={product.id}>
+              <Link
+                href={`/products/${product.slug}`}
+                className="group relative block overflow-hidden rounded-lg border border-line bg-surface transition-shadow hover:shadow-card"
+              >
+                <ProductMedia
+                  image={product.images[0]}
+                  name={product.name}
+                  decorative
+                  zoomOnHover
+                  preload={index === 0}
+                  sizes="(min-width: 64rem) 270px, (min-width: 40rem) 45vw, 46vw"
+                  className="rounded-none"
+                />
+                <span className="flex items-center justify-between gap-2 border-t border-line px-3 py-2 text-xs sm:text-sm">
+                  <span className="truncate font-semibold">{product.name}</span>
+                  <MarketPrice
+                    as="span"
+                    price={product.price}
+                    marketPrices={product.marketPrices}
+                    className="shrink-0 font-bold"
+                  />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

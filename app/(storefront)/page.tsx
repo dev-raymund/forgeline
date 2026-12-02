@@ -1,56 +1,65 @@
 import type { Metadata } from "next";
 import { CollectionGrid } from "@/components/collection/collection-grid";
-import { BrandStatement } from "@/components/home/brand-statement";
 import { Hero } from "@/components/home/hero";
-import { Values } from "@/components/home/values";
+import { CtaBand, Faq, HowItWorks, TrustStrip } from "@/components/home/home-sections";
 import { ProductGrid } from "@/components/product/product-grid";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { getCollections, getFeaturedProducts } from "@/lib/catalog";
+import { getFeaturedProducts, getProducts } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/** Hero collage: four products whose photos read well on a white stage. */
+const HERO_SLUGS = [
+  "collapsible-water-bottle",
+  "travel-cable-organizer-bag",
+  "phone-ring-holder",
+  "resistance-band",
+];
+
+/** Home-page category tiles skip collections with fewer products than this. */
+const MIN_TILE_PRODUCTS = 2;
+
 export default async function HomePage() {
-  const [collections, featured] = await Promise.all([
-    getCollections(),
-    getFeaturedProducts(8),
-  ]);
+  const [popular, products] = await Promise.all([getFeaturedProducts(8), getProducts()]);
+  const heroProducts = HERO_SLUGS.flatMap((slug) => {
+    const product = products.find((item) => item.slug === slug);
+    return product ? [product] : [];
+  });
 
   return (
     <>
-      <Hero collections={collections} />
+      <Hero products={heroProducts} />
+      <TrustStrip />
 
-      <section aria-labelledby="collections-title">
-        <Container className="pb-section">
+      <section aria-labelledby="popular-picks-title" id="popular-picks" className="scroll-mt-20">
+        <Container className="py-section">
           <SectionHeading
-            id="collections-title"
-            eyebrow="Five collections"
-            title="Shop by collection"
-            ghost="Collections"
-            action={{ href: "/collections", label: "All collections" }}
-          />
-          <CollectionGrid />
-        </Container>
-      </section>
-
-      <section aria-labelledby="featured-title">
-        <Container className="pb-section">
-          <SectionHeading
-            id="featured-title"
-            eyebrow="The range"
-            title="Selected essentials"
-            ghost="Essentials"
-            description="Useful everyday essentials. Prices include tracked shipping to the US and Australia."
+            id="popular-picks-title"
+            title="Popular picks"
+            description="A few favourites from the range. Every price includes tracked shipping."
             action={{ href: "/shop", label: "Shop all" }}
           />
-          <ProductGrid products={featured} />
+          <ProductGrid products={popular} />
         </Container>
       </section>
 
-      <BrandStatement />
-      <Values />
+      <section aria-labelledby="categories-title" className="border-t border-line">
+        <Container className="py-section">
+          <SectionHeading
+            id="categories-title"
+            title="Shop by category"
+            action={{ href: "/collections", label: "All collections" }}
+          />
+          <CollectionGrid minProducts={MIN_TILE_PRODUCTS} />
+        </Container>
+      </section>
+
+      <HowItWorks />
+      <Faq />
+      <CtaBand />
     </>
   );
 }
