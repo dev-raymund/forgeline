@@ -43,6 +43,8 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   // Google Search Console ownership (public by design; keep it to stay verified).
   verification: { google: "abNpACfjY-MmGFJGb83Gc3AiDgn9-MekZk7OzQPNxik" },
+  // Pinterest website claim (public by design; keep it to stay claimed).
+  other: { "p:domain_verify": "e5de2d46fa03880edf42bfa4e313c39a" },
 };
 
 export const viewport: Viewport = {
