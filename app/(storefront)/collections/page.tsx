@@ -18,7 +18,7 @@ export default function CollectionsPage() {
         title="Five collections, one standard"
         description="Every collection follows the same idea: practical essentials, chosen with care, for the way you actually live."
       />
-      <div className="pt-8 md:pt-12">
+      <div className="pt-6 md:pt-8">
         <CollectionGrid headingLevel="h2" />
       </div>
     </Container>

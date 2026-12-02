@@ -50,15 +50,15 @@ export function OrderConfirmation() {
   ];
 
   return (
-    <div className="grid gap-10 py-10 lg:grid-cols-12 lg:gap-16">
+    <div className="grid gap-8 py-8 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-7">
         <div className="flex items-center gap-3">
-          <span className="inline-flex size-10 items-center justify-center rounded-full bg-foreground text-cream">
+          <span className="inline-flex size-10 items-center justify-center rounded-full bg-success text-white">
             <CheckIcon className="size-5" />
           </span>
           <p className="text-sm font-medium text-muted">Payment complete</p>
         </div>
-        <h1 className="mt-6 text-headline font-light">
+        <h1 className="mt-6 text-headline font-extrabold">
           Thank you{order?.shipToName ? `, ${order.shipToName.split(" ")[0]}` : ""}.
         </h1>
         <p className="mt-4 max-w-prose text-base text-muted">
@@ -81,7 +81,7 @@ export function OrderConfirmation() {
           </p>
         )}
 
-        <h2 className="mt-12 text-base font-medium">What happens next</h2>
+        <h2 className="mt-12 text-lg font-bold">What happens next</h2>
         <ol className="mt-5 space-y-0">
           {steps.map((step, index) => (
             <li key={step.title} className="relative flex gap-4 pb-7 last:pb-0">
@@ -91,7 +91,7 @@ export function OrderConfirmation() {
               <span
                 className={
                   index === 0
-                    ? "relative inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-foreground text-cream"
+                    ? "relative inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-foreground text-white"
                     : "relative inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-line-strong bg-background text-xs tabular-nums text-muted"
                 }
               >
@@ -106,7 +106,7 @@ export function OrderConfirmation() {
         </ol>
 
         <div className="mt-10 flex flex-wrap gap-3">
-          <ButtonLink href="/shop">Continue shopping</ButtonLink>
+          <ButtonLink href="/shop" variant="accent" className="font-bold">Continue shopping</ButtonLink>
           <ButtonLink href="/track" variant="secondary">
             Track my order
           </ButtonLink>
@@ -117,8 +117,8 @@ export function OrderConfirmation() {
       </div>
 
       <aside className="lg:col-span-5">
-        <div className="rounded-lg border border-line bg-surface/60 p-6">
-          <h2 className="text-base font-medium">Your order</h2>
+        <div className="rounded-lg border border-line bg-surface p-5 sm:p-6">
+          <h2 className="text-lg font-bold">Your order</h2>
           {order && order.items.length > 0 ? (
             <>
               <ul className="mt-4 divide-y divide-line border-y border-line text-sm">

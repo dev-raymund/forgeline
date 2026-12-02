@@ -6,15 +6,16 @@ import { MarketSelect } from "@/components/layout/market-select";
 import { ProductMedia } from "@/components/product/product-media";
 import { ProductPrice } from "@/components/product/product-price";
 import { ButtonLink } from "@/components/ui/button";
-import { LockIcon } from "@/components/ui/icons";
+import { CheckIcon, LockIcon } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MAX_LINE_QUANTITY, removeFromCart, setLineQuantity, useHydrated } from "@/lib/cart";
+import { DAMAGE_CLAIM_DAYS, MARKET_NAMES } from "@/lib/policy";
 import type { CartCatalogEntry } from "@/lib/types";
 import { OrderTotals } from "./order-totals";
 import { useCartItems } from "./use-cart-items";
 
 const stepperButton =
-  "h-full w-10 text-lg transition-colors hover:bg-surface disabled:text-line-strong disabled:hover:bg-transparent";
+  "h-full w-11 text-lg transition-colors hover:bg-sunken disabled:text-line-strong disabled:hover:bg-transparent";
 
 export function CartView({
   catalog,
@@ -50,24 +51,28 @@ export function CartView({
 
   if (items.length === 0) {
     content = (
-      <div className="py-16 text-center md:py-24">
-        <p className="text-lg font-medium">Your cart is empty.</p>
+      <div className="my-8 rounded-lg border border-line bg-surface px-6 py-14 text-center md:py-20">
+        <p className="font-heading text-xl font-bold">Your cart is empty.</p>
         <p className="mt-2 text-sm text-muted">
-          Browse the collections to find something useful.
+          Every price includes free tracked shipping to the US and Australia.
         </p>
-        <ButtonLink href="/shop" className="mt-8">
-          Shop all
+        <ButtonLink href="/shop" variant="accent" size="lg" className="mt-6 font-bold">
+          Shop all products
         </ButtonLink>
       </div>
     );
   } else {
     content = (
-      <div className="grid gap-12 py-10 lg:grid-cols-12 lg:gap-16">
+      <div className="grid gap-8 py-8 lg:grid-cols-12 lg:gap-12">
         <section aria-labelledby="cart-items" className="lg:col-span-8">
           <h2 id="cart-items" className="sr-only">
             Items in your cart
           </h2>
-          <ul role="list" className="divide-y divide-line border-y border-line">
+          <p className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-success">
+            <CheckIcon className="size-4" />
+            Free tracked shipping to {MARKET_NAMES[market]} is included
+          </p>
+          <ul role="list" className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
             {items.map(({ line, product, variant, unitPrice }) => {
               const label = variant
                 ? `${product.name}, ${variant.name}`
@@ -75,19 +80,21 @@ export function CartView({
               return (
                 <li
                   key={`${line.productId}:${line.variantId ?? ""}`}
-                  className="flex gap-4 py-6 sm:gap-6"
+                  className="flex gap-4 p-4 sm:gap-5 sm:p-5"
                 >
                   <Link
                     href={`/products/${product.slug}`}
-                    className="w-20 shrink-0 sm:w-28"
+                    className="w-20 shrink-0 sm:w-24"
                     tabIndex={-1}
                     aria-hidden="true"
                   >
                     <ProductMedia
                       image={product.image}
                       name={product.name}
-                      sizes="112px"
+                      sizes="96px"
                       decorative
+                      inset="inset-1"
+                      className="border border-line"
                     />
                   </Link>
                   <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:justify-between">
@@ -97,18 +104,18 @@ export function CartView({
                       </p>
                       <Link
                         href={`/products/${product.slug}`}
-                        className="mt-1 block text-sm font-medium underline-offset-4 hover:underline"
+                        className="mt-0.5 block font-semibold underline-offset-4 hover:underline"
                       >
                         {product.name}
                       </Link>
                       {variant && (
                         <p className="mt-1 text-sm text-muted">{variant.name}</p>
                       )}
-                      <ProductPrice price={unitPrice} className="mt-1 text-sm" />
+                      <ProductPrice price={unitPrice} className="mt-1 text-sm font-semibold" />
                     </div>
 
                     <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:justify-between">
-                      <div className="inline-flex h-10 items-center rounded-md border border-line-strong">
+                      <div className="inline-flex h-11 items-center overflow-hidden rounded-full border border-line-strong">
                         <button
                           type="button"
                           aria-label={`Decrease quantity of ${label}`}
@@ -141,7 +148,7 @@ export function CartView({
                       <button
                         type="button"
                         onClick={() => remove(line.productId, line.variantId, label)}
-                        className="py-2 text-sm text-muted underline underline-offset-4 transition-colors hover:text-foreground"
+                        className="min-h-11 text-sm text-muted underline underline-offset-4 transition-colors hover:text-foreground"
                       >
                         Remove<span className="sr-only"> {label}</span>
                       </button>
@@ -154,28 +161,38 @@ export function CartView({
         </section>
 
         <aside aria-labelledby="cart-summary" className="lg:col-span-4">
-          <div className="rounded-lg border border-line bg-surface/60 p-6 lg:sticky lg:top-24">
-            <h2 id="cart-summary" className="text-base font-medium">
+          <div className="rounded-lg border border-line bg-surface p-5 sm:p-6 lg:sticky lg:top-24">
+            <h2 id="cart-summary" className="text-lg font-bold">
               Order summary
             </h2>
-            <MarketSelect className="mt-4 justify-between" />
+            <MarketSelect className="mt-4" />
             <div className="mt-2">
               <OrderTotals itemCount={itemCount} subtotal={subtotal} market={market} />
             </div>
             {checkoutEnabled && subtotal ? (
-              <ButtonLink href="/checkout" variant="accent" size="lg" className="mt-6 w-full">
-                <LockIcon className="size-4" />
+              <ButtonLink href="/checkout" variant="accent" size="lg" className="mt-5 min-h-14 w-full text-lg font-bold">
+                <LockIcon className="size-5" />
                 Checkout
               </ButtonLink>
             ) : (
-              <p className="mt-6 rounded-md bg-background p-4 text-xs leading-relaxed text-muted">
+              <p className="mt-5 rounded-md bg-sunken p-4 text-xs leading-relaxed text-muted">
                 Checkout is not available right now. Your cart is saved in this browser.
               </p>
             )}
-            <p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted">
-              <LockIcon className="size-3.5" />
-              Secure payment with PayPal or card
-            </p>
+            <ul className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
+              <li className="flex items-center gap-2">
+                <CheckIcon className="size-4 shrink-0 text-success" />
+                Free tracked shipping
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckIcon className="size-4 shrink-0 text-success" />
+                {DAMAGE_CLAIM_DAYS}-day damage cover
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckIcon className="size-4 shrink-0 text-success" />
+                Secure payment with PayPal or card
+              </li>
+            </ul>
           </div>
         </aside>
       </div>

@@ -5,31 +5,31 @@ import { cn } from "@/lib/cn";
 type Variant = "primary" | "accent" | "secondary" | "inverse" | "ghost-inverse";
 type Size = "sm" | "md" | "lg";
 
-// Pill buttons in sentence case; a small lift on hover (motion is removed
-// under prefers-reduced-motion by the global rule in globals.css).
+// Pill buttons in sentence case. Orange ("accent") is reserved for the
+// primary action on a screen; ink ("primary") for strong secondary actions.
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-[transform,background-color,border-color,color] hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   // Ink pill on light surfaces.
-  primary: "border border-foreground bg-foreground text-cream hover:bg-foreground/88",
-  // Orange pill with white text, on a slightly deeper orange so white text
-  // passes WCAG AA (4.7:1). Use for the one key action.
-  accent: "border border-accent-fill bg-accent-fill text-white hover:border-accent-fill-hover hover:bg-accent-fill-hover",
+  primary: "border border-foreground bg-foreground text-white hover:bg-foreground/85",
+  // Forge orange with white text: the one key action (add to cart, checkout).
+  accent:
+    "border border-accent-fill bg-accent-fill text-white hover:border-accent-fill-hover hover:bg-accent-fill-hover",
   // Quiet outline pill on light surfaces.
   secondary:
-    "border border-line-strong text-foreground hover:border-foreground",
+    "border border-line-strong bg-surface text-foreground hover:border-foreground",
   // Light pill on ink surfaces.
-  inverse: "border border-on-inverse bg-on-inverse text-foreground hover:bg-white",
-  // Outline on charcoal surfaces.
+  inverse: "border border-white bg-white text-foreground hover:bg-white/90",
+  // Outline on ink surfaces.
   "ghost-inverse":
-    "border border-on-inverse/60 text-on-inverse hover:border-on-inverse hover:bg-on-inverse hover:text-foreground",
+    "border border-on-inverse/50 text-on-inverse hover:border-on-inverse hover:bg-on-inverse hover:text-foreground",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "min-h-10 px-4 text-sm",
+  sm: "min-h-11 px-4 text-sm",
   md: "min-h-11 px-5 text-[0.9375rem]",
-  lg: "min-h-12 px-7 text-base",
+  lg: "min-h-13 px-7 text-base",
 };
 
 export function buttonStyles({

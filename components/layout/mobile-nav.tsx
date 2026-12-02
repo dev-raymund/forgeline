@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { buttonStyles } from "@/components/ui/button";
-import { MediaFrame } from "@/components/ui/media-frame";
+import { ProductMedia } from "@/components/product/product-media";
 import type { NavLink } from "@/lib/site";
 import type { ProductImage } from "@/lib/types";
 
@@ -84,48 +84,40 @@ export function MobileNav({
         <nav
           id={PANEL_ID}
           aria-label="Mobile"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-6rem)] overflow-y-auto border-b border-line bg-background shadow-[0_32px_48px_-32px_rgb(23_23_23/0.35)]"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-6rem)] overflow-y-auto border-b border-line bg-background"
         >
           <div className="mx-auto max-w-content px-gutter pb-8 pt-5">
             <Link
               ref={firstLinkRef}
               href="/shop"
               onClick={close}
-              className={buttonStyles({ size: "lg", className: "w-full justify-between" })}
+              className={buttonStyles({ variant: "accent", size: "lg", className: "w-full justify-between font-bold" })}
             >
-              Shop all essentials
+              Shop all products
               <span aria-hidden="true">→</span>
             </Link>
 
-            <p className="mt-7 text-sm font-medium text-muted">
+            <p className="mt-6 text-eyebrow font-semibold uppercase text-muted">
               Collections
             </p>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {items.map((item, index) => (
+              {items.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={close}
-                    className="flex items-center gap-4 rounded-md bg-surface p-2 pr-4 transition-colors hover:bg-sunken"
+                    className="flex items-center gap-4 rounded-lg border border-line bg-surface p-2 pr-4 transition-colors hover:border-line-strong"
                   >
-                    {item.image ? (
-                      <MediaFrame
-                        image={item.image}
-                        alt=""
-                        decorative
-                        sizes="56px"
-                        className="size-14 shrink-0 rounded-sm"
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="flex size-14 shrink-0 items-center justify-center rounded-sm bg-sunken font-mono text-xs text-muted"
-                      >
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    )}
+                    <ProductMedia
+                      image={item.image}
+                      name={item.label}
+                      decorative
+                      sizes="56px"
+                      inset="inset-1"
+                      className="size-14 shrink-0 rounded-md border border-line"
+                    />
                     <span className="min-w-0">
-                      <span className="block text-lg font-medium">
+                      <span className="block text-base font-semibold">
                         {item.label}
                       </span>
                       <span className="mt-0.5 block truncate text-xs text-muted">
@@ -137,13 +129,13 @@ export function MobileNav({
               ))}
             </ul>
 
-            <ul className="mt-6 flex gap-6 border-t border-line pt-5">
+            <ul className="mt-6 flex flex-wrap gap-x-6 border-t border-line pt-4">
               {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     onClick={close}
-                    className="inline-block py-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
+                    className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition-colors hover:text-foreground"
                   >
                     {link.label}
                   </Link>

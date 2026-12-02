@@ -13,7 +13,9 @@ export function MarketPrice({
   price,
   marketPrices,
   className,
+  as: Tag = "p",
 }: {
+  as?: "p" | "span";
   price?: Money;
   marketPrices?: Partial<Record<Market, Money>>;
   className?: string;
@@ -21,12 +23,12 @@ export function MarketPrice({
   const market = useMarket();
   const value = marketPrices?.[market] ?? price;
   return (
-    <p className={className}>
+    <Tag className={className}>
       {value ? (
         <span className="tabular-nums">{formatMoney(value)}</span>
       ) : (
         <span className="text-muted">Price coming soon</span>
       )}
-    </p>
+    </Tag>
   );
 }

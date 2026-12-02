@@ -1,9 +1,8 @@
-import Link from "next/link";
-import { ProductGrid } from "@/components/product/product-grid";
+import { CollectionPills } from "@/components/collection/collection-pills";
+import { SortableProductGrid } from "@/components/product/sortable-product-grid";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
-import { getCollections, getProducts } from "@/lib/catalog";
-import { formatCount } from "@/lib/format";
+import { getCollections, getProductCounts, getProducts, sortByFeatured } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -13,50 +12,23 @@ export const metadata = pageMetadata({
   path: "/shop",
 });
 
-const pillClass =
-  "inline-flex h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors";
-
 export default async function ShopPage() {
-  const [products, collections] = await Promise.all([
+  const [products, collections, counts] = await Promise.all([
     getProducts(),
     getCollections(),
+    getProductCounts(),
   ]);
+  const names = Object.fromEntries(collections.map((c) => [c.slug, c.name]));
 
   return (
     <Container className="pb-section">
       <PageHeader
-        eyebrow="Shop"
-        title="All essentials"
-        description="Everyday essentials across five collections, each chosen for how well it works day to day."
+        title="Shop all"
+        description="Everyday essentials for travel, home, desk and training. Every price includes tracked shipping to the US and Australia."
       >
-        <nav aria-label="Collections" className="mt-8">
-          <ul className="flex flex-wrap gap-2">
-            <li>
-              <span
-                aria-current="page"
-                className={`${pillClass} border-foreground bg-foreground text-background`}
-              >
-                All
-              </span>
-            </li>
-            {collections.map((collection) => (
-              <li key={collection.slug}>
-                <Link
-                  href={`/collections/${collection.slug}`}
-                  className={`${pillClass} border-line-strong hover:border-foreground hover:bg-foreground hover:text-background`}
-                >
-                  {collection.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <CollectionPills collections={collections} counts={counts} />
       </PageHeader>
-
-      <h2 className="py-6 text-sm font-medium text-muted">
-        {formatCount(products.length, "product")}
-      </h2>
-      <ProductGrid products={products} />
+      <SortableProductGrid products={sortByFeatured(products)} collectionNames={names} />
     </Container>
   );
 }

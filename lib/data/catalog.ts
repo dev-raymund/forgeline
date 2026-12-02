@@ -21,7 +21,23 @@
 import { money } from "@/lib/money";
 import type { Product, ProductImage } from "@/lib/types";
 
-type LaunchProductInput = Omit<Product, "images" | "status" | "isDemo"> & {
+/**
+ * Display order for "Popular picks" on the home page and the default
+ * "Featured" sort (display only). Chosen for clear photos and a spread across
+ * collections; it is not based on sales and must never be described as such.
+ */
+const featuredOrder: readonly string[] = [
+  "travel-cable-organizer-bag",
+  "collapsible-water-bottle",
+  "heat-change-ceramic-mug",
+  "magnetic-cable-clips",
+  "pop-up-card-holder",
+  "resistance-band",
+  "foldable-laptop-stand",
+  "silicone-stretch-lids",
+];
+
+type LaunchProductInput = Omit<Product, "images" | "status" | "isDemo" | "featured"> & {
   readonly photoAlt: string;
 };
 
@@ -30,8 +46,10 @@ function photo(slug: string, alt: string): ProductImage {
 }
 
 function launch({ photoAlt, ...product }: LaunchProductInput): Product {
+  const rank = featuredOrder.indexOf(product.slug);
   return {
     ...product,
+    ...(rank >= 0 ? { featured: rank + 1 } : {}),
     images: [photo(product.slug, photoAlt)],
     status: "published",
     isDemo: false,

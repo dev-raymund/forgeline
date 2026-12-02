@@ -54,7 +54,7 @@ export function CheckoutView({
     return (
       <div role="status" className="mx-auto max-w-md py-24 text-center">
         <LockIcon className="mx-auto size-6" />
-        <p className="mt-4 text-lg font-medium">Confirming your payment…</p>
+        <p className="mt-4 font-heading text-lg font-bold">Confirming your payment…</p>
         <p className="mt-2 text-sm text-muted">This takes a few seconds. Please don&apos;t close this page.</p>
       </div>
     );
@@ -78,10 +78,10 @@ export function CheckoutView({
 
   if (items.length === 0) {
     return (
-      <div className="py-16 text-center md:py-24">
-        <p className="text-lg font-medium">Your cart is empty.</p>
+      <div className="my-8 rounded-lg border border-line bg-surface px-6 py-14 text-center md:py-20">
+        <p className="font-heading text-xl font-bold">Your cart is empty.</p>
         <p className="mt-2 text-sm text-muted">Add something to your cart to check out.</p>
-        <ButtonLink href="/shop" className="mt-8">
+        <ButtonLink href="/shop" variant="accent" size="lg" className="mt-6 font-bold">
           Shop all
         </ButtonLink>
       </div>
@@ -89,16 +89,16 @@ export function CheckoutView({
   }
 
   return (
-    <div className="grid gap-10 py-10 lg:grid-cols-12 lg:gap-16">
+    <div className="grid gap-8 py-8 lg:grid-cols-12 lg:gap-12">
       <div className="space-y-8 lg:col-span-7">
         {returnNotice && (
           <p role="alert" className="rounded-md border border-accent-ink/40 bg-surface p-4 text-sm text-accent-ink">
             {returnNotice}
           </p>
         )}
-        <section aria-labelledby="delivery" className="rounded-lg border border-line p-6">
-          <h2 id="delivery" className="flex items-center gap-3 text-base font-medium">
-            <span className="inline-flex size-6 items-center justify-center rounded-full bg-foreground text-xs text-cream">
+        <section aria-labelledby="delivery" className="rounded-lg border border-line bg-surface p-5 sm:p-6">
+          <h2 id="delivery" className="flex items-center gap-3 text-lg font-bold">
+            <span className="inline-flex size-6 items-center justify-center rounded-full bg-foreground text-xs text-white">
               1
             </span>
             Contact and delivery
@@ -113,9 +113,9 @@ export function CheckoutView({
           </div>
         </section>
 
-        <section aria-labelledby="payment" className="rounded-lg border border-line p-6">
-          <h2 id="payment" className="flex items-center gap-3 text-base font-medium">
-            <span className="inline-flex size-6 items-center justify-center rounded-full bg-foreground text-xs text-cream">
+        <section aria-labelledby="payment" className="rounded-lg border border-line bg-surface p-5 sm:p-6">
+          <h2 id="payment" className="flex items-center gap-3 text-lg font-bold">
+            <span className="inline-flex size-6 items-center justify-center rounded-full bg-foreground text-xs text-white">
               2
             </span>
             Payment
@@ -126,12 +126,12 @@ export function CheckoutView({
           </p>
           <div className="mt-5">
             {!paypalClientId || !subtotal ? (
-              <p className="rounded-md bg-surface p-4 text-sm text-muted">
+              <p className="rounded-md bg-sunken p-4 text-sm text-muted">
                 Checkout is not available right now. Please try again later.
               </p>
             ) : customer ? (
               <>
-                <div className="mb-5 rounded-md bg-surface p-4 text-sm">
+                <div className="mb-5 rounded-md bg-sunken p-4 text-sm">
                   <p className="font-medium">Delivering to</p>
                   <p className="mt-1 text-muted">
                     {customer.fullName}, {customer.line1}
@@ -186,23 +186,23 @@ export function CheckoutView({
 
         <ul className="grid gap-4 text-sm sm:grid-cols-3">
           <li className="flex gap-3">
-            <TruckIcon className="mt-0.5 size-[18px] shrink-0" />
+            <TruckIcon className="mt-0.5 size-5 shrink-0 text-success" />
             <span className="text-muted">
-              <span className="block font-medium text-foreground">Tracked shipping</span>
+              <span className="block font-semibold text-foreground">Tracked shipping</span>
               Included in every price.
             </span>
           </li>
           <li className="flex gap-3">
-            <ShieldIcon className="mt-0.5 size-[18px] shrink-0" />
+            <ShieldIcon className="mt-0.5 size-5 shrink-0 text-success" />
             <span className="text-muted">
-              <span className="block font-medium text-foreground">{DAMAGE_CLAIM_DAYS}-day cover</span>
+              <span className="block font-semibold text-foreground">{DAMAGE_CLAIM_DAYS}-day cover</span>
               Damaged or wrong items replaced or refunded.
             </span>
           </li>
           <li className="flex gap-3">
-            <MailIcon className="mt-0.5 size-[18px] shrink-0" />
+            <MailIcon className="mt-0.5 size-5 shrink-0 text-success" />
             <span className="text-muted">
-              <span className="block font-medium text-foreground">Help by email</span>
+              <span className="block font-semibold text-foreground">Help by email</span>
               {site.contactEmail ?? "See our contact page"}
             </span>
           </li>
@@ -210,9 +210,9 @@ export function CheckoutView({
       </div>
 
       <aside aria-labelledby="order-summary" className="lg:col-span-5">
-        <div className="rounded-lg border border-line bg-surface/60 p-6 lg:sticky lg:top-24">
+        <div className="rounded-lg border border-line bg-surface p-5 sm:p-6 lg:sticky lg:top-24">
           <div className="flex items-baseline justify-between">
-            <h2 id="order-summary" className="text-base font-medium">
+            <h2 id="order-summary" className="text-lg font-bold">
               Order summary
             </h2>
             <Link href="/cart" className="text-sm text-muted underline underline-offset-4 hover:text-foreground">
@@ -223,17 +223,17 @@ export function CheckoutView({
             {items.map(({ line, product, variant, lineTotal }) => (
               <li key={`${line.productId}:${line.variantId ?? ""}`} className="flex gap-4 py-4">
                 <div className="relative w-16 shrink-0">
-                  <ProductMedia image={product.image} name={product.name} sizes="64px" decorative />
-                  <span className="absolute -right-2 -top-2 inline-flex size-5 items-center justify-center rounded-full bg-foreground text-[0.6875rem] tabular-nums text-cream">
+                  <ProductMedia image={product.image} name={product.name} sizes="64px" decorative inset="inset-1" className="border border-line" />
+                  <span className="absolute -right-2 -top-2 inline-flex size-5 items-center justify-center rounded-full bg-foreground text-[0.6875rem] font-bold tabular-nums text-white">
                     {line.quantity}
                   </span>
                 </div>
                 <div className="flex min-w-0 flex-1 justify-between gap-4 text-sm">
                   <div className="min-w-0">
-                    <p className="font-medium">{product.name}</p>
+                    <p className="font-semibold">{product.name}</p>
                     {variant && <p className="text-muted">{variant.name}</p>}
                   </div>
-                  <p className="tabular-nums">{lineTotal ? formatMoney(lineTotal) : "—"}</p>
+                  <p className="font-semibold tabular-nums">{lineTotal ? formatMoney(lineTotal) : "—"}</p>
                 </div>
               </li>
             ))}
