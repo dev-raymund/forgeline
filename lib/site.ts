@@ -7,6 +7,8 @@ export interface SiteConfig {
   readonly locale: string;
   /** Public support address (forwards to the owner through Cloudflare Email Routing). */
   readonly contactEmail?: string;
+  /** Public social profiles shown in the footer and in Organization structured data. */
+  readonly social?: readonly { readonly label: string; readonly href: string }[];
 }
 
 export const site: SiteConfig = {
@@ -18,6 +20,7 @@ export const site: SiteConfig = {
   url: "https://forgeline.live",
   locale: "en_US",
   contactEmail: "hello@forgeline.live",
+  social: [{ label: "TikTok", href: "https://www.tiktok.com/@forgeline.live" }],
 };
 
 export interface NavLink {

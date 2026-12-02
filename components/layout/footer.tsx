@@ -75,6 +75,22 @@ export async function Footer() {
               </a>
             </p>
           )}
+          {site.social && site.social.length > 0 && (
+            <ul className="mt-3 flex gap-4 text-sm">
+              {site.social.map((profile) => (
+                <li key={profile.href}>
+                  <a
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    className="text-on-inverse-muted underline underline-offset-4 hover:text-white"
+                  >
+                    {profile.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <Column id="footer-shop" title="Shop" links={shopLinks} />
         <Column id="footer-help" title="Help" links={helpLinks} />
