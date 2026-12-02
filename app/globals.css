@@ -31,8 +31,8 @@
   --color-stage: #ffffff;
   --color-ink: #14161a;
   --color-white: #ffffff;
-  --color-forge: #f05a1a;
-  --color-forge-hover: #d94a0e;
+  --color-forge: #c2410c; /* white text 5.2:1 (WCAG AA) */
+  --color-forge-hover: #9a3412;
   --color-trust: #1e7a4c;
 
   /* Legacy names kept so older markup resolves to the new palette. */
