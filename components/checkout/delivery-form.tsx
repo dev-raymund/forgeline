@@ -114,6 +114,7 @@ export function DeliveryForm({
           value={values[name]}
           onChange={set(name)}
           onBlur={blur(name)}
+          aria-required={props.optional ? undefined : true}
           aria-invalid={message ? true : undefined}
           aria-describedby={message ? `${id}-error` : undefined}
           className={cn(inputClass, message ? "border-accent-ink" : "border-line-strong")}
@@ -167,6 +168,7 @@ export function DeliveryForm({
               value={stateValue}
               onChange={set("state")}
               onBlur={blur("state")}
+              aria-required="true"
               aria-invalid={stateError ? true : undefined}
               aria-describedby={stateError ? `${stateId}-error` : undefined}
               wrapperClassName="mt-1.5 flex w-full"

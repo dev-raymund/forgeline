@@ -52,7 +52,13 @@ export function CheckoutView({
 
   if (paypalReturn.kind === "processing") {
     return (
-      <div role="status" className="mx-auto max-w-md py-24 text-center">
+      <div
+        role="status"
+        aria-busy="true"
+        tabIndex={-1}
+        ref={(node) => node?.focus()}
+        className="mx-auto max-w-md py-24 text-center outline-none"
+      >
         <LockIcon className="mx-auto size-6" />
         <p className="mt-4 font-heading text-lg font-bold">Confirming your payment…</p>
         <p className="mt-2 text-sm text-muted">This takes a few seconds. Please don&apos;t close this page.</p>
@@ -154,7 +160,17 @@ export function CheckoutView({
                   type="button"
                   onClick={() => {
                     setRevealErrors(true);
-                    document.getElementById("delivery")?.scrollIntoView({ behavior: "smooth" });
+                    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                    document
+                      .getElementById("delivery")
+                      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+                    // Wait for the errors to render, then focus the first field
+                    // that needs attention.
+                    window.setTimeout(() => {
+                      document
+                        .querySelector<HTMLElement>('section[aria-labelledby="delivery"] [aria-invalid="true"]')
+                        ?.focus();
+                    }, 50);
                   }}
                   className="mt-3 font-medium underline underline-offset-4"
                 >
