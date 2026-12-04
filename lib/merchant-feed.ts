@@ -66,8 +66,34 @@ interface FeedItem {
   readonly images: readonly string[];
   readonly price: Money;
   readonly productType: string;
+  readonly googleCategory?: string;
   readonly options: Readonly<Record<string, string>>;
 }
+
+/**
+ * Google product taxonomy path per product slug. Pinterest and Merchant Center
+ * use it for search and shopping placement; where the exact leaf was not
+ * certain, the broader parent category is used.
+ */
+const GOOGLE_CATEGORIES: Readonly<Record<string, string>> = {
+  "travel-cable-organizer-bag": "Luggage & Bags > Luggage Accessories > Packing Organizers",
+  "pop-up-card-holder": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips",
+  "passport-holder": "Apparel & Accessories > Handbags, Wallets & Cases > Passport & ID Holders",
+  "foldable-shoulder-bag": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags",
+  "heat-change-ceramic-mug": "Home & Garden > Kitchen & Dining > Tableware > Drinkware > Mugs",
+  "silicone-stretch-lids": "Home & Garden > Kitchen & Dining > Food Storage",
+  "silicone-food-storage-bag": "Home & Garden > Kitchen & Dining > Food Storage > Food Storage Bags",
+  "foldable-laptop-stand": "Electronics > Electronics Accessories > Computer Accessories > Computer Risers & Stands",
+  "braided-usb-c-cable": "Electronics > Electronics Accessories > Cables",
+  "magnetic-cable-clips": "Electronics > Electronics Accessories > Cable Management",
+  "phone-ring-holder": "Electronics > Communications > Telephony > Mobile Phone Accessories",
+  "resistance-band": "Sporting Goods > Exercise & Fitness > Exercise Bands",
+  "insulated-bottle-420": "Home & Garden > Kitchen & Dining > Food & Beverage Carriers > Water Bottles",
+  "collapsible-water-bottle": "Home & Garden > Kitchen & Dining > Food & Beverage Carriers > Water Bottles",
+  "quick-dry-towel": "Home & Garden > Linens & Bedding > Towels",
+  "speed-jump-rope": "Sporting Goods > Exercise & Fitness > Jump Ropes",
+  "screwdriver-set-32-in-1": "Hardware > Tools > Screwdrivers",
+};
 
 /** Variant option names Google has dedicated attributes for. */
 const OPTION_ATTRIBUTES: Readonly<Record<string, string>> = {
@@ -94,6 +120,9 @@ function renderItem(item: FeedItem, market: Market): string {
     element("g:availability", "in_stock"),
     element("g:condition", "new"),
     element("g:identifier_exists", "no"),
+    ...(item.googleCategory
+      ? [element("g:google_product_category", item.googleCategory)]
+      : []),
     element("g:product_type", item.productType),
     ...Object.entries(item.options).flatMap(([name, value]) => {
       const attribute = OPTION_ATTRIBUTES[name.toLowerCase()];
@@ -117,6 +146,7 @@ function productItems(
     images: product.images.map(imageUrl),
     price,
     productType,
+    googleCategory: GOOGLE_CATEGORIES[product.slug],
   };
   const variants = product.variants ?? [];
   // One item per variant only when the variants differ by option values;
