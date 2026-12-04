@@ -25,6 +25,7 @@ const helpLinks: readonly NavLink[] = [
 
 const companyLinks: readonly NavLink[] = [
   { href: "/about", label: "About" },
+  { href: "/guides", label: "Guides" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ];

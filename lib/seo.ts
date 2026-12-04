@@ -15,6 +15,7 @@
  * runtime imports from React or Next.js.
  */
 import type { Metadata } from "next";
+import { guidePaths } from "./guides";
 import { site } from "./site";
 import type { Collection, Product } from "./types";
 
@@ -61,6 +62,7 @@ export const STATIC_INDEXABLE_PATHS = [
   "/track",
   "/privacy",
   "/terms",
+  "/guides",
 ] as const;
 
 /** A product may be listed for search engines only if it is real and published. */
@@ -81,6 +83,7 @@ export function indexablePaths(
   const stocked = new Set(realProducts.map((product) => product.category));
   return [
     ...STATIC_INDEXABLE_PATHS,
+    ...guidePaths,
     ...collections
       .filter((collection) => stocked.has(collection.slug))
       .map((collection) => `/collections/${collection.slug}`),
