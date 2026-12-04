@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { PolicyPage } from "@/components/policy/policy-page";
 import { pageMetadata } from "@/lib/metadata";
+import { faqJsonLd, shippingFaq } from "@/lib/shipping-faq";
+import { serializeJsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata({
   title: "Shipping",
@@ -91,6 +93,26 @@ export default function ShippingPage() {
               See our <Link href="/returns">returns and refunds policy</Link> for what happens if a
               parcel doesn&apos;t arrive or arrives damaged.
             </p>
+          ),
+        },
+        {
+          id: "faq",
+          title: "Frequently asked questions",
+          body: (
+            <>
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd()) }}
+              />
+              <dl className="space-y-6">
+                {shippingFaq.map(({ q, a }) => (
+                  <div key={q}>
+                    <dt className="font-semibold text-foreground">{q}</dt>
+                    <dd className="mt-1">{a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
           ),
         },
       ]}
