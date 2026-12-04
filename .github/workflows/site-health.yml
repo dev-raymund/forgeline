@@ -1,0 +1,51 @@
+name: Site health
+
+# Checks the live store every 2 hours. If a page, product feed or the sitemap
+# stops answering, it opens (or updates) one GitHub issue, which emails the
+# repository owner. When the site recovers, it comments and closes the issue.
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check forgeline.live
+        id: check
+        run: |
+          set +e
+          bash scripts/site-health.sh > report.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat report.md
+      - name: Open or update the alert issue
+        if: steps.check.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --label site-health --json number --jq '.[0].number')
+          if [ -z "$n" ]; then
+            gh label create site-health --color B91C1C --description "Live site check failing" 2>/dev/null || true
+            gh issue create --title "forgeline.live health check failing" --label site-health --body-file report.md
+          else
+            gh issue comment "$n" --body-file report.md
+          fi
+      - name: Close the alert issue after recovery
+        if: steps.check.outputs.status == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --state open --label site-health --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Recovered: every check passed at $(TZ=Asia/Manila date '+%F %H:%M') Manila."
+          done
