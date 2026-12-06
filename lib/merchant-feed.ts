@@ -71,14 +71,14 @@ interface FeedItem {
 }
 
 /**
- * Google product taxonomy path per product slug. Pinterest and Merchant Center
- * use it for search and shopping placement; where the exact leaf was not
- * certain, the broader parent category is used.
+ * Google product taxonomy path per product slug, exactly as in Google's list
+ * (google.com/basepages/producttype/taxonomy-with-ids.en-US.txt). Pinterest and
+ * Merchant Center use it for search and shopping placement.
  */
 const GOOGLE_CATEGORIES: Readonly<Record<string, string>> = {
   "travel-cable-organizer-bag": "Luggage & Bags > Luggage Accessories > Packing Organizers",
   "pop-up-card-holder": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips",
-  "passport-holder": "Apparel & Accessories > Handbags, Wallets & Cases > Passport & ID Holders",
+  "passport-holder": "Apparel & Accessories > Handbags, Wallets & Cases > Wallets & Money Clips",
   "foldable-shoulder-bag": "Apparel & Accessories > Handbags, Wallets & Cases > Handbags",
   "heat-change-ceramic-mug": "Home & Garden > Kitchen & Dining > Tableware > Drinkware > Mugs",
   "silicone-stretch-lids": "Home & Garden > Kitchen & Dining > Food Storage",
@@ -91,7 +91,7 @@ const GOOGLE_CATEGORIES: Readonly<Record<string, string>> = {
   "insulated-bottle-420": "Home & Garden > Kitchen & Dining > Food & Beverage Carriers > Water Bottles",
   "collapsible-water-bottle": "Home & Garden > Kitchen & Dining > Food & Beverage Carriers > Water Bottles",
   "quick-dry-towel": "Home & Garden > Linens & Bedding > Towels",
-  "speed-jump-rope": "Sporting Goods > Exercise & Fitness > Jump Ropes",
+  "speed-jump-rope": "Sporting Goods > Exercise & Fitness > Cardio > Jump Ropes",
   "screwdriver-set-32-in-1": "Hardware > Tools > Screwdrivers",
 };
 
