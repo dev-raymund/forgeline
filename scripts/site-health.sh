@@ -28,6 +28,16 @@ for feed in google-us google-au; do
   fi
 done
 
+# Pinterest feed: same items, but no google_product_category (Pinterest rejects it).
+body=$(curl -s --max-time 30 "$BASE/feeds/pinterest-us.xml?health=$RANDOM")
+items=$(grep -c '<item>' <<<"$body")
+cats=$(grep -c 'google_product_category' <<<"$body")
+if [ "$items" -ge 1 ] && [ "$cats" -eq 0 ]; then
+  row "/feeds/pinterest-us.xml" "ok" "$items items, no Google category"
+else
+  row "/feeds/pinterest-us.xml" "**FAILED**" "$items items, $cats with a Google category"; fails=$((fails+1))
+fi
+
 echo
 if [ "$fails" -eq 0 ]; then echo "All checks passed."; else echo "$fails check(s) failed. Pinterest and Google flag the shop if it stays down."; fi
 exit "$fails"

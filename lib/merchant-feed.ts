@@ -104,7 +104,16 @@ const OPTION_ATTRIBUTES: Readonly<Record<string, string>> = {
   pattern: "g:pattern",
 };
 
-function renderItem(item: FeedItem, market: Market): string {
+/**
+ * Feed options. Pinterest's ingestion fails on google_product_category
+ * (alert 163 in its feed checker, every daily ingestion failed after the
+ * field was added on 4 Dec 2026), so the Pinterest feed leaves it out.
+ */
+export interface FeedOptions {
+  readonly googleCategory?: boolean;
+}
+
+function renderItem(item: FeedItem, market: Market, options: FeedOptions): string {
   const [image, ...additional] = item.images;
   const lines = [
     element("g:id", item.id),
@@ -120,7 +129,7 @@ function renderItem(item: FeedItem, market: Market): string {
     element("g:availability", "in_stock"),
     element("g:condition", "new"),
     element("g:identifier_exists", "no"),
-    ...(item.googleCategory
+    ...(item.googleCategory && options.googleCategory !== false
       ? [element("g:google_product_category", item.googleCategory)]
       : []),
     element("g:product_type", item.productType),
@@ -169,7 +178,10 @@ function productItems(
 }
 
 /** Builds the RSS 2.0 Merchant Center feed for one market. */
-export async function buildMerchantFeed(market: Market): Promise<string> {
+export async function buildMerchantFeed(
+  market: Market,
+  options: FeedOptions = {},
+): Promise<string> {
   const [collections, products] = await Promise.all([
     getCollections(),
     getProducts(),
@@ -181,7 +193,7 @@ export async function buildMerchantFeed(market: Market): Promise<string> {
     if (!price) return [];
     const productType = collectionNames.get(product.category) ?? product.category;
     return productItems(product, price, productType).map((item) =>
-      renderItem(item, market),
+      renderItem(item, market, options),
     );
   });
 
@@ -200,8 +212,11 @@ export async function buildMerchantFeed(market: Market): Promise<string> {
 }
 
 /** The feed as an HTTP response with XML content type and cache headers. */
-export async function merchantFeedResponse(market: Market): Promise<Response> {
-  return new Response(await buildMerchantFeed(market), {
+export async function merchantFeedResponse(
+  market: Market,
+  options: FeedOptions = {},
+): Promise<Response> {
+  return new Response(await buildMerchantFeed(market, options), {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
       // Merchant Center fetches at most daily; an hour keeps edge copies fresh.
