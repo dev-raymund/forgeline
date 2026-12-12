@@ -6,6 +6,7 @@ import { ProductGrid } from "@/components/product/product-grid";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getFeaturedProducts, getProducts } from "@/lib/catalog";
+import { serializeJsonLd, storeJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -31,6 +32,10 @@ export default async function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(storeJsonLd()) }}
+      />
       <Hero products={heroProducts} />
       <TrustStrip />
 
