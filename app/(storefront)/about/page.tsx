@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -46,7 +47,7 @@ export default async function AboutPage() {
       <PageHeader
         eyebrow="About"
         title={site.tagline}
-        description={`${site.name} is a single, independent store for everyday essentials. ${site.message}`}
+        description={`${site.name} is a small, independent store. ${site.message}`}
       />
 
       <div>
@@ -65,11 +66,18 @@ export default async function AboutPage() {
           </div>
         </AboutSection>
 
-        <AboutSection id="about-collections" title="Five collections">
+        <AboutSection id="about-collections" title="Our collections">
           <dl className="divide-y divide-line border-y border-line">
             {collections.map((collection) => (
               <div key={collection.slug} className="grid grid-cols-3 gap-4 py-4">
-                <dt className="font-medium">{collection.name}</dt>
+                <dt className="font-medium">
+                  <Link
+                    href={`/collections/${collection.slug}`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {collection.name}
+                  </Link>
+                </dt>
                 <dd className="col-span-2 text-muted">{collection.summary}</dd>
               </div>
             ))}

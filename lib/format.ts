@@ -35,8 +35,13 @@ export function toDecimalString(value: Money): `${number}` {
   return `${sign}${major}.${minor}` as `${number}`;
 }
 
+/**
+ * Formats a price for display. US dollars show as "US$12.99" because we also
+ * sell to Australia, where a bare "$" reads as Australian dollars.
+ */
 export function formatMoney(value: Money): string {
-  return currencyFormatter(value.currency).format(toDecimalString(value));
+  const formatted = currencyFormatter(value.currency).format(toDecimalString(value));
+  return value.currency === "USD" ? formatted.replace("$", "US$") : formatted;
 }
 
 export function formatCount(
