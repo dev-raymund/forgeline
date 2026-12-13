@@ -28,6 +28,11 @@ export function ShippingIncluded() {
       >
         Import duties may apply
       </Link>
+      {market !== "US" && (
+        <span className="basis-full text-muted">
+          Charged in US dollars. Your bank or PayPal converts it at their rate.
+        </span>
+      )}
     </p>
   );
 }

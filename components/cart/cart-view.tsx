@@ -72,6 +72,11 @@ export function CartView({
             <CheckIcon className="size-4" />
             Free tracked shipping to {MARKET_NAMES[market]} is included
           </p>
+          {market !== "US" && (
+            <p className="mb-3 text-sm text-muted">
+              Prices are charged in US dollars. Your bank or PayPal converts them at their rate.
+            </p>
+          )}
           <ul role="list" className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
             {items.map(({ line, product, variant, unitPrice }) => {
               const label = variant
