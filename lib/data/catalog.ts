@@ -34,8 +34,17 @@ const featuredOrder: readonly string[] = [
   "pop-up-card-holder",
   "resistance-band",
   "foldable-laptop-stand",
-  "silicone-stretch-lids",
+  "silicone-food-storage-bag",
 ];
+
+/**
+ * Products taken off sale. They stay in the data (status "archived") so
+ * their history is kept, but every page, feed and sitemap skips them.
+ * - silicone-stretch-lids (15 Dec 2026): the supplier photo shows another
+ *   company's trademark moulded into a lid, and the listed colours don't
+ *   match the photo. Off sale until a supplier confirms an unbranded item.
+ */
+const archivedSlugs = new Set<string>(["silicone-stretch-lids"]);
 
 type LaunchProductInput = Omit<Product, "images" | "status" | "isDemo" | "featured"> & {
   readonly photoAlt: string;
@@ -51,7 +60,7 @@ function launch({ photoAlt, ...product }: LaunchProductInput): Product {
     ...product,
     ...(rank >= 0 ? { featured: rank + 1 } : {}),
     images: [photo(product.slug, photoAlt)],
-    status: "published",
+    status: archivedSlugs.has(product.slug) ? "archived" : "published",
     isDemo: false,
   };
 }
