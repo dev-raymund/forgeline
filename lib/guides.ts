@@ -69,6 +69,49 @@ export const guides: readonly Guide[] = [
       "foldable-shoulder-bag",
     ],
   },
+  {
+    slug: "tidy-desk-setup",
+    title: "A tidier laptop desk setup: stand, cables and a few small helpers",
+    description:
+      "A short guide to a tidier laptop desk: choosing a stand, keeping cables in reach and a few small extras, with facts from each product page.",
+    published: "2026-12-07",
+    intro: [
+      "A desk rarely needs a full makeover to feel calmer. Most of the clutter comes from a handful of things: a laptop lying flat, cables slipping off the edge and a phone that is always in your hand. Small changes to those three go a long way.",
+      "This guide covers how to think about a tidier laptop desk, then lists four items from our range with the facts from each product page.",
+    ],
+    lookFor: [
+      {
+        heading: "Measure your laptop before choosing a stand",
+        paragraphs: [
+          "Check your laptop's length, width and weight against the size listed for a stand. A stand that is clearly smaller than your laptop will not support it well, so measure first rather than guessing. Also look at whether it folds, since a flat stand is easy to put away in a bag or drawer.",
+        ],
+      },
+      {
+        heading: "Decide where your cables should rest",
+        paragraphs: [
+          "Cables fall behind the desk when they have nothing to hold them. Think about where each cable should end up: charger on the left, data cable on the right, for example. Then pick something that holds the end in place so you can find it without looking.",
+        ],
+      },
+      {
+        heading: "Check the connectors",
+        paragraphs: [
+          "Cables differ at each end. Before buying, look at the plug on your charger or computer and the port on your phone, and compare them with the connectors listed. A cable with the wrong ends is only more clutter.",
+        ],
+      },
+      {
+        heading: "Keep the set small",
+        paragraphs: [
+          "Every extra accessory is one more thing to store. Choose the few pieces you will use every day and leave the rest out.",
+        ],
+      },
+    ],
+    products: [
+      "foldable-laptop-stand",
+      "magnetic-cable-clips",
+      "braided-usb-c-cable",
+      "phone-ring-holder",
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

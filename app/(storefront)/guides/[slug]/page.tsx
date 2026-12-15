@@ -34,7 +34,7 @@ export async function generateMetadata({
 }
 
 /** Catalog spec labels worth listing in a guide (not packaging data). */
-const FACT_LABELS = ["Material", "Colour", "Size", "Slots"] as const;
+const FACT_LABELS = ["Material", "Colour", "Size", "Slots", "Connectors", "Cover", "In the pack", "Clip size"] as const;
 
 function articleJsonLd(guide: Guide) {
   const url = `${site.url}/guides/${guide.slug}`;
