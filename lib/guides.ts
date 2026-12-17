@@ -112,6 +112,48 @@ export const guides: readonly Guide[] = [
       "phone-ring-holder",
     ],
   },
+  {
+    slug: "low-waste-kitchen-storage",
+    title: "Reusable kitchen storage: alternatives to cling film and single-use bags",
+    description:
+      "A short guide to reusable food storage and drink bottles for the kitchen and on the go, with facts from each product page.",
+    published: "2026-12-16",
+    intro: [
+      "Cling film, sandwich bags and disposable bottles are convenient, but they are bought again and again. Many kitchens use reusable versions of the same things instead: a bag you wash and refill, a bottle you carry every day.",
+      "This guide covers how to think about reusable storage and bottles, then lists three items from our range with the facts from each product page.",
+    ],
+    lookFor: [
+      {
+        heading: "Start with what you actually store",
+        paragraphs: [
+          "Look at what you wrap or bag in a normal week: leftovers, snacks, cut fruit, a packed lunch. Choosing something that suits those jobs is more useful than buying a large set that sits in a drawer.",
+        ],
+      },
+      {
+        heading: "Check the size against your fridge and bag",
+        paragraphs: [
+          "Compare the listed size with the shelf, door or bag where the item will live. Something that does not fit your fridge or your daily bag tends to get left at home, so measure first rather than guessing.",
+        ],
+      },
+      {
+        heading: "Read the care instructions",
+        paragraphs: [
+          "Reusable items only stay useful if you can keep them clean. Check how the maker says to wash each one and whether it suits hot food or drinks, and follow those instructions rather than assuming.",
+        ],
+      },
+      {
+        heading: "Think about size when empty",
+        paragraphs: [
+          "A bottle you carry all day takes up room in a bag. If space is tight, look at whether an item folds flat, and compare its listed capacity with how much you really drink between refills.",
+        ],
+      },
+    ],
+    products: [
+      "silicone-food-storage-bag",
+      "insulated-bottle-420",
+      "collapsible-water-bottle",
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
