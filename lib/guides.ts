@@ -154,6 +154,46 @@ export const guides: readonly Guide[] = [
       "collapsible-water-bottle",
     ],
   },
+  {
+    slug: "home-workout-starter-kit",
+    title: "A small home workout kit: jump rope, resistance band and towel",
+    description:
+      "A short guide to putting together a small kit for cardio and stretching at home, with facts from each product page.",
+    published: "2026-12-18",
+    intro: [
+      "You do not need a room full of equipment to move at home. A few small items that live in a drawer or a bag are enough for a simple routine of cardio and stretching, and they are easy to take with you when you travel.",
+      "This guide covers how to think about a compact home kit, then lists three items from our range with the facts from each product page.",
+    ],
+    lookFor: [
+      {
+        heading: "Start with the space you have",
+        paragraphs: [
+          "Check the floor and ceiling where you plan to exercise. Skipping needs clear space around you and enough height overhead, so test the spot with your arms raised before you buy anything.",
+        ],
+      },
+      {
+        heading: "Choose items that match your plan",
+        paragraphs: [
+          "Decide what you want to do first: short bursts of cardio, gentle stretching, or both. Buy for that plan rather than for a long wish list, and add pieces later if you find you use what you have.",
+          "Writing the plan down in a line or two, such as how many days a week and for how long, makes it easier to see which items you really need.",
+        ],
+      },
+      {
+        heading: "Read the size and the description",
+        paragraphs: [
+          "Compare the listed length or size with how you will use the item, and read what the seller says about it. Bands are often sold in several strengths, so check which one the listing actually includes.",
+        ],
+      },
+      {
+        heading: "Keep it easy to store and carry",
+        paragraphs: [
+          "Small items that fit in one bag are more likely to be used. Pick a spot where the kit lives so it is ready when you are, and remember a towel for afterwards.",
+          "If you travel, check the listed sizes against your luggage before you pack, so the kit does not push out something you need more.",
+        ],
+      },
+    ],
+    products: ["speed-jump-rope", "resistance-band", "quick-dry-towel"],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
