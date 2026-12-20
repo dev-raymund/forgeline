@@ -68,6 +68,8 @@ interface FeedItem {
   readonly productType: string;
   readonly googleCategory?: string;
   readonly options: Readonly<Record<string, string>>;
+  /** Extra Google attributes, keyed by element name (e.g. "g:gender"). */
+  readonly attributes: Readonly<Record<string, string>>;
 }
 
 /**
@@ -93,6 +95,22 @@ const GOOGLE_CATEGORIES: Readonly<Record<string, string>> = {
   "quick-dry-towel": "Home & Garden > Linens & Bedding > Towels",
   "speed-jump-rope": "Sporting Goods > Exercise & Fitness > Cardio > Jump Ropes",
   "screwdriver-set-32-in-1": "Hardware > Tools > Screwdrivers",
+  "packing-cubes-8-piece": "Luggage & Bags > Luggage Accessories > Packing Organizers",
+  "desk-mat-30x70": "Electronics > Electronics Accessories > Computer Accessories > Mouse Pads",
+  "pilates-grip-socks": "Apparel & Accessories > Clothing > Underwear & Socks > Socks",
+};
+
+/**
+ * Attributes Google requires for clothing (colour, size, gender, age group),
+ * per product slug. Values come from the supplier listing.
+ */
+const APPAREL_ATTRIBUTES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "pilates-grip-socks": {
+    "g:color": "Grey",
+    "g:size": "One size",
+    "g:gender": "female",
+    "g:age_group": "adult",
+  },
 };
 
 /** Variant option names Google has dedicated attributes for. */
@@ -137,6 +155,7 @@ function renderItem(item: FeedItem, market: Market, options: FeedOptions): strin
       const attribute = OPTION_ATTRIBUTES[name.toLowerCase()];
       return attribute ? [element(attribute, value)] : [];
     }),
+    ...Object.entries(item.attributes).map(([name, value]) => element(name, value)),
     // Shipping is included in the price: no extra charge to this country.
     `<g:shipping>${element("g:country", market)}${element("g:price", `0.00 ${item.price.currency}`)}</g:shipping>`,
   ];
@@ -156,6 +175,7 @@ function productItems(
     price,
     productType,
     googleCategory: GOOGLE_CATEGORIES[product.slug],
+    attributes: APPAREL_ATTRIBUTES[product.slug] ?? {},
   };
   const variants = product.variants ?? [];
   // One item per variant only when the variants differ by option values;
