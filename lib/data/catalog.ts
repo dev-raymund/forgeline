@@ -147,6 +147,31 @@ export const launchProducts: readonly Product[] = [
     ],
     photoAlt: "A person carrying a beige nylon tote on the shoulder in a shopping arcade.",
   }),
+  launch({
+    id: "fl-gear-005",
+    slug: "packing-cubes-8-piece",
+    name: "Packing Cubes, 8-Piece Set",
+    category: "gear",
+    price: usd(26.99),
+    marketPrices: { AU: usd(28.99) },
+    shortDescription: "Eight zip and drawstring bags that sort a suitcase into clothes, shoes and toiletries.",
+    description: [
+      "A set of eight travel bags for sorting a suitcase: three zip packing cubes in different sizes, a zip pouch for underwear, a drawstring bag, a shoe bag, a small flat pouch and a toiletry bag with a see-through front.",
+      "The bags fold flat when you're not using them. Sold in grey.",
+    ],
+    specifications: [
+      { label: "Colour", value: "Grey" },
+      { label: "In the pack", value: "8 bags" },
+      {
+        label: "Size",
+        value:
+          "Cubes 40 × 30 × 12, 30 × 28 × 12 and 30 × 20 × 12 cm; underwear pouch 28 × 20 × 12 cm; drawstring bag 36 × 27 cm; shoe bag 36 × 21 cm; flat pouch 27 × 12 cm; toiletry bag 26 × 15 × 9 cm",
+      },
+      { label: "Packed weight", value: "480 g" },
+    ],
+    photoAlt:
+      "A grey set of travel bags: four stacked zip cubes, a drawstring bag, a shoe bag and a toiletry bag with a clear front.",
+  }),
 
   // Home
   launch({
@@ -278,6 +303,27 @@ export const launchProducts: readonly Product[] = [
     ],
     photoAlt: "A black metal phone ring holder with the ring raised.",
   }),
+  launch({
+    id: "fl-tech-005",
+    slug: "desk-mat-30x70",
+    name: "Desk Mat, 30 × 70 cm",
+    category: "tech",
+    price: usd(17.99),
+    marketPrices: { AU: usd(18.99) },
+    shortDescription: "A long cloth-topped desk mat with room for a keyboard and mouse.",
+    description: [
+      "A 30 × 70 cm desk mat, 2 mm thick, with a cloth top and a rubber base. It is long enough for a keyboard and a mouse side by side.",
+      "Dark grey with a hexagon print that fades to blue at the corners.",
+    ],
+    specifications: [
+      { label: "Material", value: "Rubber and cloth" },
+      { label: "Colour", value: "Dark grey with a blue hexagon print" },
+      { label: "Size", value: "30 × 70 cm, 2 mm thick" },
+      ...packed(300, "320 × 90 × 30"),
+    ],
+    photoAlt:
+      "A long dark grey desk mat with a blue hexagon pattern in two corners, with a white keyboard and mouse on top.",
+  }),
 
   // Active
   launch({
@@ -374,6 +420,27 @@ export const launchProducts: readonly Product[] = [
       ...packed(160, "190 × 160 × 20"),
     ],
     photoAlt: "A purple speed jump rope with metal handles.",
+  }),
+  launch({
+    id: "fl-active-006",
+    slug: "pilates-grip-socks",
+    name: "Pilates Grip Socks",
+    category: "active",
+    price: usd(12.99),
+    marketPrices: { AU: usd(12.99) },
+    shortDescription: "Cotton socks with silicone dots on the sole, for Pilates, yoga and barre.",
+    description: [
+      "One pair of cotton socks with cross straps over the top of the foot and silicone dots on the sole, made for Pilates, yoga and barre.",
+      "One size, listed as fitting shoe sizes 35 to 40 (European sizing). Sold in grey.",
+    ],
+    specifications: [
+      { label: "Material", value: "Main fabric 80% cotton; silicone dots" },
+      { label: "Colour", value: "Grey" },
+      { label: "Size", value: "One size (EU 35–40)" },
+      { label: "In the pack", value: "1 pair" },
+      ...packed(70, "120 × 100 × 30"),
+    ],
+    photoAlt: "The sole of a grey sock covered in grey silicone dots.",
   }),
 
   // Tools
