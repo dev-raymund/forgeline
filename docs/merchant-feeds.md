@@ -17,7 +17,7 @@ Code: `lib/merchant-feed.ts` (builder) and `app/feeds/google-<market>.xml/route.
 | Field | Source |
 | --- | --- |
 | `g:id` | Product `id` (for example `fl-gear-001`). If a product ever has variants with different options, one item per variant: `<product id>-<variant id>`, grouped by `g:item_group_id` = product `id` |
-| `title` | Product `name` (plus the variant name for variant items) |
+| `title` | The fuller title in `FEED_TITLES` (`lib/merchant-feed.ts`) if the product has one, otherwise the product `name` (plus the variant name for variant items) |
 | `description` | Product `description` paragraphs, joined as plain text |
 | `link` | `https://forgeline.live/products/<slug>` |
 | `g:image_link` | First product photo, absolute URL (same files the site shows) |
@@ -28,7 +28,7 @@ Code: `lib/merchant-feed.ts` (builder) and `app/feeds/google-<market>.xml/route.
 | `g:identifier_exists` | Always `no` (no GTINs; no brand is claimed) |
 | `g:shipping` | Country `US` or `AU`, price `0.00 USD`, because shipping is included in the product price |
 | `g:product_type` | Collection name (Gear, Home, Tech, Active, Tools) |
-| `g:color` / `g:size` / `g:material` / `g:pattern` | Only for variant items, from the variant's option values |
+| `g:color` / `g:size` / `g:material` / `g:pattern` | From `PRODUCT_ATTRIBUTES` (`lib/merchant-feed.ts`) where the catalog states them, or from the variant's option values for variant items |
 
 `g:google_product_category` is not set: Google assigns a category itself, and
 no product is mapped by hand. Only published, non-demo products are included.
