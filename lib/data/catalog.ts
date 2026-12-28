@@ -119,12 +119,12 @@ export const launchProducts: readonly Product[] = [
     shortDescription: "A slim case for your passport, cards and travel papers.",
     description: [
       "A slim case with one passport slot, four card slots and a hidden compartment.",
-      "About 15 × 10 × 1 cm.",
+      "About 15 × 10 × 1 cm (5.9 × 3.9 × 0.4 in).",
     ],
     specifications: [
       { label: "Colour", value: "Black" },
       { label: "Slots", value: "1 passport, 4 cards, 1 hidden compartment" },
-      { label: "Size", value: "15 × 10 × 1 cm" },
+      { label: "Size", value: "15 × 10 × 1 cm (5.9 × 3.9 × 0.4 in)" },
       ...packed(74, "180 × 230 × 40"),
     ],
     photoAlt: "A plain black passport case held in one hand.",
@@ -165,7 +165,7 @@ export const launchProducts: readonly Product[] = [
       {
         label: "Size",
         value:
-          "Cubes 40 × 30 × 12, 30 × 28 × 12 and 30 × 20 × 12 cm; underwear pouch 28 × 20 × 12 cm; drawstring bag 36 × 27 cm; shoe bag 36 × 21 cm; flat pouch 27 × 12 cm; toiletry bag 26 × 15 × 9 cm",
+          "Cubes 40 × 30 × 12 cm (15.7 × 11.8 × 4.7 in), 30 × 28 × 12 cm (11.8 × 11 × 4.7 in) and 30 × 20 × 12 cm (11.8 × 7.9 × 4.7 in); underwear pouch 28 × 20 × 12 cm (11 × 7.9 × 4.7 in); drawstring bag 36 × 27 cm (14.2 × 10.6 in); shoe bag 36 × 21 cm (14.2 × 8.3 in); flat pouch 27 × 12 cm (10.6 × 4.7 in); toiletry bag 26 × 15 × 9 cm (10.2 × 5.9 × 3.5 in)",
       },
       { label: "Packed weight", value: "480 g" },
     ],
@@ -240,12 +240,12 @@ export const launchProducts: readonly Product[] = [
     shortDescription: "A folding iron laptop stand with non-slip pads.",
     description: [
       "A foldable iron stand that raises your laptop and folds flat when you're done.",
-      "Four soft pads underneath and a ledge at the front keep the laptop from sliding. About 24.5 × 20 cm.",
+      "Four soft pads underneath and a ledge at the front keep the laptop from sliding. About 24.5 × 20 cm (9.6 × 7.9 in).",
     ],
     specifications: [
       { label: "Material", value: "Iron" },
       { label: "Colour", value: "Black" },
-      { label: "Size", value: "24.5 × 20 cm" },
+      { label: "Size", value: "24.5 × 20 cm (9.6 × 7.9 in)" },
       ...packed(730, "260 × 220 × 40"),
     ],
     photoAlt: "A laptop raised on a black mesh folding stand on a white desk.",
@@ -312,13 +312,13 @@ export const launchProducts: readonly Product[] = [
     marketPrices: { AU: usd(18.99) },
     shortDescription: "A long cloth-topped desk mat with room for a keyboard and mouse.",
     description: [
-      "A 30 × 70 cm desk mat, 2 mm thick, with a cloth top and a rubber base. It is long enough for a keyboard and a mouse side by side.",
+      "A 30 × 70 cm (11.8 × 27.6 in) desk mat, 2 mm thick, with a cloth top and a rubber base. It is long enough for a keyboard and a mouse side by side.",
       "Dark grey with a hexagon print that fades to blue at the corners.",
     ],
     specifications: [
       { label: "Material", value: "Rubber and cloth" },
       { label: "Colour", value: "Dark grey with a blue hexagon print" },
-      { label: "Size", value: "30 × 70 cm, 2 mm thick" },
+      { label: "Size", value: "30 × 70 cm (11.8 × 27.6 in), 2 mm thick" },
       ...packed(300, "320 × 90 × 30"),
     ],
     photoAlt:

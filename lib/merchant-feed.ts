@@ -101,12 +101,47 @@ const GOOGLE_CATEGORIES: Readonly<Record<string, string>> = {
 };
 
 /**
- * Attributes Google requires for clothing (colour, size, gender, age group),
- * per product slug. Values come from the supplier listing.
+ * Fuller listing titles for the feeds only, per product slug: what the item
+ * is first, then colour, material or size, as shoppers search. Page names
+ * don't change. Every fact must also be in lib/data/catalog.ts. Products not
+ * listed here use their catalog name.
  */
-const APPAREL_ATTRIBUTES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+const FEED_TITLES: Readonly<Record<string, string>> = {
+  "packing-cubes-8-piece": "Packing Cubes, 8-Piece Set, Grey, with Shoe Bag and Toiletry Bag",
+  "desk-mat-30x70": "Desk Mat 30 x 70 cm (11.8 x 27.6 in), Dark Grey, Cloth Top, Rubber Base",
+  "passport-holder":
+    "Passport Holder, Black, 4 Card Slots, Hidden Compartment, 15 x 10 cm (5.9 x 3.9 in)",
+  "foldable-laptop-stand": "Foldable Laptop Stand, Black Iron, 24.5 x 20 cm (9.6 x 7.9 in)",
+  "braided-usb-c-cable": "Braided USB-C Cable, USB-A to USB-C, Nylon Cover, for Charging and Data",
+  "phone-ring-holder": "Phone Ring Holder, Black Metal Finger Ring for the Back of a Phone",
+  "pilates-grip-socks": "Pilates Grip Socks, Grey, Silicone Dots on the Sole, One Size EU 35-40",
+  "screwdriver-set-32-in-1":
+    "Screwdriver Set, 32-in-1, with Carry Case, for Electronics and Home Repairs",
+};
+
+/**
+ * Colour, material and size per product slug, only where the catalog states
+ * them, plus the gender and age group Google requires for clothing. Several
+ * values are joined with a slash, main one first, as Google asks.
+ */
+const PRODUCT_ATTRIBUTES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "packing-cubes-8-piece": { "g:color": "Grey" },
+  "desk-mat-30x70": {
+    "g:color": "Dark Grey/Blue",
+    "g:material": "Rubber/Cloth",
+    "g:size": "30 x 70 cm",
+  },
+  "passport-holder": { "g:color": "Black", "g:size": "15 x 10 x 1 cm" },
+  "foldable-laptop-stand": {
+    "g:color": "Black",
+    "g:material": "Iron",
+    "g:size": "24.5 x 20 cm",
+  },
+  "braided-usb-c-cable": { "g:material": "Nylon" },
+  "phone-ring-holder": { "g:color": "Black", "g:material": "Metal" },
   "pilates-grip-socks": {
     "g:color": "Grey",
+    "g:material": "Cotton",
     "g:size": "One size",
     "g:gender": "female",
     "g:age_group": "adult",
@@ -167,15 +202,16 @@ function productItems(
   price: Money,
   productType: string,
 ): FeedItem[] {
+  const title = FEED_TITLES[product.slug] ?? product.name;
   const base = {
-    title: product.name,
+    title,
     description: product.description.join(" ") || product.shortDescription,
     link: absoluteUrl(`/products/${product.slug}`),
     images: product.images.map(imageUrl),
     price,
     productType,
     googleCategory: GOOGLE_CATEGORIES[product.slug],
-    attributes: APPAREL_ATTRIBUTES[product.slug] ?? {},
+    attributes: PRODUCT_ATTRIBUTES[product.slug] ?? {},
   };
   const variants = product.variants ?? [];
   // One item per variant only when the variants differ by option values;
@@ -192,7 +228,7 @@ function productItems(
     ...base,
     id: `${product.id}-${variant.id}`,
     groupId: product.id,
-    title: `${product.name} - ${variant.name}`,
+    title: `${title} - ${variant.name}`,
     options: variant.options,
   }));
 }
