@@ -165,7 +165,7 @@ export const launchProducts: readonly Product[] = [
       {
         label: "Size",
         value:
-          "Cubes 40 × 30 × 12 cm (15.7 × 11.8 × 4.7 in), 30 × 28 × 12 cm (11.8 × 11 × 4.7 in) and 30 × 20 × 12 cm (11.8 × 7.9 × 4.7 in); underwear pouch 28 × 20 × 12 cm (11 × 7.9 × 4.7 in); drawstring bag 36 × 27 cm (14.2 × 10.6 in); shoe bag 36 × 21 cm (14.2 × 8.3 in); flat pouch 27 × 12 cm (10.6 × 4.7 in); toiletry bag 26 × 15 × 9 cm (10.2 × 5.9 × 3.5 in)",
+          "Cube 40 × 30 × 12 cm (15.7 × 11.8 × 4.7 in); cube 30 × 28 × 12 cm (11.8 × 11 × 4.7 in); cube 30 × 20 × 12 cm (11.8 × 7.9 × 4.7 in); underwear pouch 28 × 20 × 12 cm (11 × 7.9 × 4.7 in); drawstring bag 36 × 27 cm (14.2 × 10.6 in); shoe bag 36 × 21 cm (14.2 × 8.3 in); flat pouch 27 × 12 cm (10.6 × 4.7 in); toiletry bag 26 × 15 × 9 cm (10.2 × 5.9 × 3.5 in)",
       },
       { label: "Packed weight", value: "480 g" },
     ],

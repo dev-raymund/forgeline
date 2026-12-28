@@ -122,7 +122,14 @@ export async function ProductDetails({
                     className="grid grid-cols-3 gap-4 border-b border-line px-4 py-3 last:border-b-0"
                   >
                     <dt className="text-muted">{spec.label}</dt>
-                    <dd className="col-span-2 font-medium">{spec.value}</dd>
+                    <dd className="col-span-2 space-y-1 font-medium">
+                      {/* Values that list several items ("a; b; c") read as one line each. */}
+                      {spec.value.split("; ").map((part) => (
+                        <span key={part} className="block first-letter:uppercase">
+                          {part}
+                        </span>
+                      ))}
+                    </dd>
                   </div>
                 ))}
                 {product.sku && (
