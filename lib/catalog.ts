@@ -93,7 +93,7 @@ export function sortByFeatured<T extends Pick<Product, "featured">>(
     .map(({ product }) => product);
 }
 
-/** The home page's "Popular picks": products with a `featured` rank, in order. */
+/** The home page's "Featured products": products with a `featured` rank, in order. */
 export async function getFeaturedProducts(
   limit: number,
 ): Promise<readonly Product[]> {

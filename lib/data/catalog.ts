@@ -22,19 +22,19 @@ import { money } from "@/lib/money";
 import type { Product, ProductImage } from "@/lib/types";
 
 /**
- * Display order for "Popular picks" on the home page and the default
+ * Display order for "Featured products" on the home page and the default
  * "Featured" sort (display only). Chosen for clear photos and a spread across
  * collections; it is not based on sales and must never be described as such.
  */
 const featuredOrder: readonly string[] = [
-  "travel-cable-organizer-bag",
-  "collapsible-water-bottle",
-  "heat-change-ceramic-mug",
-  "magnetic-cable-clips",
-  "pop-up-card-holder",
-  "resistance-band",
+  "packing-cubes-8-piece",
+  "desk-mat-30x70",
   "foldable-laptop-stand",
-  "silicone-food-storage-bag",
+  "passport-holder",
+  "pilates-grip-socks",
+  "screwdriver-set-32-in-1",
+  "braided-usb-c-cable",
+  "phone-ring-holder",
 ];
 
 /**

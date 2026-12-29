@@ -89,7 +89,7 @@ export interface Product {
   readonly specifications?: readonly ProductSpecification[];
   readonly status: PublicationStatus;
   /**
-   * Display only: position in "Popular picks" and the default "Featured"
+   * Display only: position in "Featured products" and the default "Featured"
    * sort (1 comes first). A merchandising choice, never a sales ranking.
    */
   readonly featured?: number;
