@@ -2,20 +2,20 @@ import { CollectionPills } from "@/components/collection/collection-pills";
 import { SortableProductGrid } from "@/components/product/sortable-product-grid";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
-import { getCollections, getProductCounts, getProducts, sortByFeatured } from "@/lib/catalog";
+import { getProductCounts, getProducts, getStockedCollections, sortByFeatured } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Shop all",
   description:
-    "Browse every FORGELINE essential across Gear, Home, Tech, Active and Tools.",
+    "Browse every FORGELINE essential across Gear, Home, Tech and Active.",
   path: "/shop",
 });
 
 export default async function ShopPage() {
   const [products, collections, counts] = await Promise.all([
     getProducts(),
-    getCollections(),
+    getStockedCollections(),
     getProductCounts(),
   ]);
   const names = Object.fromEntries(collections.map((c) => [c.slug, c.name]));

@@ -23,7 +23,7 @@ export function ShippingIncluded() {
         Free tracked shipping to {MARKET_NAMES[market]}
       </span>
       <Link
-        href="/shipping"
+        href="/shipping#duties"
         className="text-muted underline underline-offset-4 hover:text-foreground"
       >
         Import duties may apply

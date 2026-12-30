@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Collections",
   description:
-    "Explore FORGELINE's five collections: Gear, Home, Tech, Active and Tools.",
+    "Explore FORGELINE's collections: Gear, Home, Tech and Active.",
   path: "/collections",
 });
 
@@ -15,7 +15,7 @@ export default function CollectionsPage() {
     <Container className="pb-section">
       <PageHeader
         eyebrow="Collections"
-        title="Five collections, one standard"
+        title="Every collection, one standard"
         description="Every collection follows the same idea: practical essentials, chosen with care, for the way you actually live."
       />
       <div className="pt-6 md:pt-8">

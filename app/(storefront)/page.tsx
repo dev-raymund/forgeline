@@ -20,11 +20,14 @@ const HERO_SLUGS = [
   "phone-ring-holder",
 ];
 
+/** Six fills every row of the grid: two across on phones, three on larger screens. */
+const FEATURED_COUNT = 6;
+
 /** Home-page category tiles skip collections with fewer products than this. */
 const MIN_TILE_PRODUCTS = 2;
 
 export default async function HomePage() {
-  const [featured, products] = await Promise.all([getFeaturedProducts(8), getProducts()]);
+  const [featured, products] = await Promise.all([getFeaturedProducts(FEATURED_COUNT), getProducts()]);
   const heroProducts = HERO_SLUGS.flatMap((slug) => {
     const product = products.find((item) => item.slug === slug);
     return product ? [product] : [];
@@ -47,7 +50,7 @@ export default async function HomePage() {
             description="Every price includes tracked shipping."
             action={{ href: "/shop", label: "Shop all" }}
           />
-          <ProductGrid products={featured} />
+          <ProductGrid products={featured} className="lg:grid-cols-3!" />
         </Container>
       </section>
 

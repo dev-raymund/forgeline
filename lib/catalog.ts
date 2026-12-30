@@ -33,6 +33,16 @@ export async function getCollections(): Promise<readonly Collection[]> {
   return demoCollections;
 }
 
+/**
+ * Collections with at least one published product. Use this for links and
+ * lists, so shoppers are never sent to an empty collection. An empty
+ * collection's own page still loads (noindex, and not in the sitemap).
+ */
+export async function getStockedCollections(): Promise<readonly Collection[]> {
+  const counts = await getProductCounts();
+  return demoCollections.filter((collection) => counts[collection.slug] > 0);
+}
+
 export async function getCollection(
   slug: string,
 ): Promise<Collection | undefined> {

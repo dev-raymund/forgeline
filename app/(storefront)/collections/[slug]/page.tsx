@@ -11,6 +11,7 @@ import {
   getCollections,
   getProductCounts,
   getProducts,
+  getStockedCollections,
   isCollectionSlug,
   sortByFeatured,
 } from "@/lib/catalog";
@@ -62,7 +63,7 @@ async function CollectionContent({
   const [collection, products, collections, counts] = await Promise.all([
     getCollection(slug),
     getProducts({ category: slug }),
-    getCollections(),
+    getStockedCollections(),
     getProductCounts(),
   ]);
   if (!collection) notFound();

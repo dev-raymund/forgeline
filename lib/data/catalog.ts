@@ -32,7 +32,6 @@ const featuredOrder: readonly string[] = [
   "foldable-laptop-stand",
   "passport-holder",
   "pilates-grip-socks",
-  "screwdriver-set-32-in-1",
   "braided-usb-c-cable",
   "phone-ring-holder",
 ];
@@ -43,8 +42,11 @@ const featuredOrder: readonly string[] = [
  * - silicone-stretch-lids (15 Dec 2026): the supplier photo shows another
  *   company's trademark moulded into a lid, and the listed colours don't
  *   match the photo. Off sale until a supplier confirms an unbranded item.
+ * - screwdriver-set-32-in-1 (30 Dec 2026): the only photo shows a sticker with
+ *   another company's brand name and web address. It was the only Tools
+ *   product, so that collection is empty and unlisted for now.
  */
-const archivedSlugs = new Set<string>(["silicone-stretch-lids"]);
+const archivedSlugs = new Set<string>(["silicone-stretch-lids", "screwdriver-set-32-in-1"]);
 
 type LaunchProductInput = Omit<Product, "images" | "status" | "isDemo" | "featured"> & {
   readonly photoAlt: string;

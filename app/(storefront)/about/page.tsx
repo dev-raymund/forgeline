@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
-import { getCollections } from "@/lib/catalog";
+import { getStockedCollections } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
@@ -40,7 +40,7 @@ function AboutSection({
 }
 
 export default async function AboutPage() {
-  const collections = await getCollections();
+  const collections = await getStockedCollections();
 
   return (
     <Container className="pb-section">
@@ -56,7 +56,7 @@ export default async function AboutPage() {
             <p>
               We bring together practical products for the routines that fill
               an ordinary day: carrying what you need, running a home, working
-              at a desk, staying active and fixing things when they break.
+              at a desk and staying active.
             </p>
             <p>
               Rather than stocking everything, we keep the range focused and
