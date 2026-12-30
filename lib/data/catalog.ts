@@ -22,19 +22,18 @@ import { money } from "@/lib/money";
 import type { Product, ProductImage } from "@/lib/types";
 
 /**
- * Display order for "Popular picks" on the home page and the default
+ * Display order for "Featured products" on the home page and the default
  * "Featured" sort (display only). Chosen for clear photos and a spread across
  * collections; it is not based on sales and must never be described as such.
  */
 const featuredOrder: readonly string[] = [
-  "travel-cable-organizer-bag",
-  "collapsible-water-bottle",
-  "heat-change-ceramic-mug",
-  "magnetic-cable-clips",
-  "pop-up-card-holder",
-  "resistance-band",
+  "packing-cubes-8-piece",
+  "desk-mat-30x70",
   "foldable-laptop-stand",
-  "silicone-food-storage-bag",
+  "passport-holder",
+  "pilates-grip-socks",
+  "braided-usb-c-cable",
+  "phone-ring-holder",
 ];
 
 /**
@@ -43,8 +42,11 @@ const featuredOrder: readonly string[] = [
  * - silicone-stretch-lids (15 Dec 2026): the supplier photo shows another
  *   company's trademark moulded into a lid, and the listed colours don't
  *   match the photo. Off sale until a supplier confirms an unbranded item.
+ * - screwdriver-set-32-in-1 (30 Dec 2026): the only photo shows a sticker with
+ *   another company's brand name and web address. It was the only Tools
+ *   product, so that collection is empty and unlisted for now.
  */
-const archivedSlugs = new Set<string>(["silicone-stretch-lids"]);
+const archivedSlugs = new Set<string>(["silicone-stretch-lids", "screwdriver-set-32-in-1"]);
 
 type LaunchProductInput = Omit<Product, "images" | "status" | "isDemo" | "featured"> & {
   readonly photoAlt: string;

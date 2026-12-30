@@ -24,8 +24,8 @@ export function Hero({ products }: { products: readonly Product[] }) {
             shipping included, and checkout is secured by PayPal.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#popular-picks" variant="accent" size="lg" className="font-bold">
-              Shop popular picks
+            <ButtonLink href="#featured-products" variant="accent" size="lg" className="font-bold">
+              Shop featured products
               <Arrow />
             </ButtonLink>
             <ButtonLink href="/shop" variant="secondary" size="lg">

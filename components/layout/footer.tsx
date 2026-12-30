@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { LockIcon } from "@/components/ui/icons";
 import { Wordmark } from "@/components/ui/wordmark";
-import { getCollections } from "@/lib/catalog";
+import { getStockedCollections } from "@/lib/catalog";
 import { site, type NavLink } from "@/lib/site";
 
 /**
@@ -50,7 +50,7 @@ function Column({ id, title, links }: { id: string; title: string; links: readon
 }
 
 export async function Footer() {
-  const collections = await getCollections();
+  const collections = await getStockedCollections();
   const shopLinks: NavLink[] = [
     { href: "/shop", label: "Shop all" },
     ...collections.map((c) => ({ href: `/collections/${c.slug}`, label: c.name })),
