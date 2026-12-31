@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       eyebrow="Privacy"
       title="Privacy policy"
       description="What we collect, why we need it, and who we share it with."
-      updated="1 December 2026"
+      updated="31 December 2026"
       sections={[
         {
           id: "collect",
@@ -50,12 +50,28 @@ export default function PrivacyPage() {
           id: "browsing",
           title: "Browsing the site",
           body: (
-            <p>
-              Your cart is saved in your own browser (local storage) so it&apos;s still there when you
-              come back. We don&apos;t use advertising cookies or analytics tracking. Our hosting
-              provider keeps standard technical logs, such as IP addresses, to run and protect the
-              site.
-            </p>
+            <>
+              <p>
+                Your cart is saved in your own browser (local storage) so it&apos;s still there when
+                you come back. We don&apos;t use advertising cookies. Our hosting provider,
+                Cloudflare, keeps standard technical logs, such as IP addresses, to run and protect
+                the site.
+              </p>
+              <p>
+                We use Cloudflare Web Analytics to count visits and see how quickly pages load. It
+                shows us totals: the pages viewed, the site a visit came from, the country, and the
+                type of device, browser and operating system.
+              </p>
+              <p>
+                Cloudflare says this tool doesn&apos;t use cookies or local storage, doesn&apos;t
+                track people over time, and discards the IP address instead of storing it with the
+                analytics. You can read{" "}
+                <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">
+                  Cloudflare&apos;s description of what it collects
+                </a>
+                .
+              </p>
+            </>
           ),
         },
         {
@@ -87,7 +103,8 @@ export default function PrivacyPage() {
                 the parcel.
               </li>
               <li>
-                <strong>Our hosting provider</strong>, which runs this website.
+                <strong>Cloudflare</strong>, our hosting provider, which runs this website and counts
+                visits for us.
               </li>
             </ul>
           ),
